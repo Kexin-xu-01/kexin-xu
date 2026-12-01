@@ -1,53 +1,45 @@
-# Your group's project
+# cv-to-website
 
-This is your group's repository. Each of you has a copy of it, the folder `project` in your workspace, and
-git keeps the copies together.
+cv-to-website builds a personal academic website from a CV. The CV is parsed into structured content (timeline, projects, skills), which is rendered with Quarto into a timeline page, one page per project and a graph linking skills to the projects they were used in. The site is published with GitHub Pages: https://kexin-xu-01.github.io/kexin-xu/
 
-- **Public data only.** What you type goes to an AI provider outside the university: nothing private or
-  personal.
-- **`shared/`** is one folder for the whole group. A file one of you puts there, the others see at once:
-  the place for data sets and large files.
-- **`data/`** is for data you download yourself. Git leaves it out.
-- **Only what is on git is kept after the workshop**: code, notes, reports, small results.
-- **Git.** Your assistant works on a branch of your own and saves your work on git. When a piece of work
-  is ready for the group, ask the assistant to merge it into `main`. Whatever is unclear, ask it in plain
-  words.
+Only information in the CV is used. Missing details are reported as gaps rather than filled in, and private details (phone, address, date of birth, referees) are removed.
 
-## The academic website: where to start
+## Pipeline
 
-The plan, with phases and what is still open, is in `plan.md`. The rest is in `docs/`:
+| Step | Module | What it does |
+|---|---|---|
+| 1. Read the CV | `scripts/ingest_cv.py` | Extracts text from PDF, DOCX, ODT or plain text |
+| 2. Extract content | `.agents/skills/cv-to-site/`, `cv-builder.html` | Writes `content/*.yml` (person, timeline, skills, projects) and lists what the CV leaves out |
+| 3. Assemble and validate | `scripts/assemble.py`, `scripts/validate_data.py` | Combines the YAML files into `build/site-data.json` and checks it against `docs/CONTRACT.md` |
+| 4. Graph and pages | `scripts/build_graph.py`, `scripts/render_pages.py` | Builds the skill graph and a page per project |
+| 5. Links | `scripts/fetch_orcid.py`, `scripts/fetch_github.py` | Adds papers from ORCID and code from GitHub |
+| 6. Render | `_quarto.yml`, `*.qmd` | Renders the site to `_site/` |
 
-- `docs/CONTRACT.md` — the one data format all three parts share (`build/site-data.json`)
-- `docs/BRIEF-content.md` — data & content (the CV becomes `content/*.yml`)
-- `docs/BRIEF-pages.md` — pages & design (timeline, project pages)
-- `docs/BRIEF-graph.md` — graph & integrations (skill graph, papers, code)
-- `.agents/skills/cv-to-site/` — the intake skill: CV in, questions where the CV is silent,
-  content files out. Your agent picks it up automatically in this repository; `/skill:cv-to-site`
-  forces it.
+## Extracting content from a CV
 
-Each person works on their own branch and only edits their own folders:
+There are two options for step 2.
 
-| Branch | Part |
-|---|---|
-| `w1-g6-1-content` | data & content |
-| `w1-g6-2-pages` | pages & design |
-| `w1-g6-3-graph` | graph & integrations |
+`cv-builder.html` runs in the browser without installation. Open it, enter a DeepSeek API key (kept in the browser only) and load a CV. It shows the extracted timeline, skills and projects with the skill graph, and the `content/*.yml` files can be downloaded into this repository.
 
-## Turn a CV into the site's data, with an LLM
+With a coding agent, the `cv-to-site` skill in `.agents/skills/` reads the CV, asks about missing information and writes `content/*.yml`. It is picked up automatically in this repository, or can be called with `/skill:cv-to-site`.
 
-`cv-builder.html` is one self-contained page: no server, no install. Open it, paste your API key
-(it stays in that browser, never in the file), drop a CV in (PDF, Word, OpenDocument, .txt, .md), and
-it asks the model at `api.deepseek.com` to extract the same data the site is built from: timeline,
-skills, projects, and one sentence per link saying how the skill was used. It then draws the graph
-from that data, and offers the `content/*.yml` files to download straight into the repository.
+## Building locally
 
-Nothing is invented: what the CV does not say becomes a visible gap, and private details (phone,
-address, date of birth, referees) are dropped before anything leaves the page.
-
-The page is generated from `app/cv-builder.src.html`; rebuild it after changing that or the graph:
+Requires Python 3.12, [Quarto](https://quarto.org) and Jupyter (`pip install jupyter`).
 
 ```bash
-python scripts/build_app.py          # -> cv-builder.html
-node scripts/test_cv_app.js          # 38 checks, no browser, no API call
+git clone https://github.com/Kexin-xu-01/kexin-xu.git
+cd kexin-xu
+
+python scripts/assemble.py
+python scripts/validate_data.py --data build/site-data.json
+python scripts/build_graph.py
+python scripts/render_pages.py
+quarto preview
 ```
 
+If `content/` still contains the TODO templates, copy `examples/sample-data.json` to `build/site-data.json` to build the site with sample data.
+
+## Publishing
+
+`.github/workflows/publish.yml` builds and deploys the site on every push to `main`. The deploy stops if the data does not validate or a page still contains a TODO placeholder, and the previous version stays live. Pages must be set to deploy from GitHub Actions (Settings > Pages > Source). See `docs/DEPLOY.md` for details.
