@@ -3,8 +3,6 @@
 This is your group's repository. Each of you has a copy of it, the folder `project` in your workspace, and
 git keeps the copies together.
 
-https://adaptation-trust-geography-none.trycloudflare.com/
-
 - **Public data only.** What you type goes to an AI provider outside the university: nothing private or
   personal.
 - **`shared/`** is one folder for the whole group. A file one of you puts there, the others see at once:
