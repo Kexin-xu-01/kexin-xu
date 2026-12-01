@@ -1,32 +1,54 @@
-# content/timeline.yml — education and employment. Owner: A.
-#
-# kind:  "education" or "employment"
-# start/end: "YYYY-MM" or "YYYY".   end: null  means ongoing ("present").
-# The order in this file is the order on the page: newest first.
-
-- kind: education
-  role: TODO PhD in ...
-  org: TODO University
-  start: "2021-09"
-  end: null
-  place: TODO City
-  url: null
-  note: TODO one line, or null
-
 - kind: employment
-  role: TODO Research Assistant
-  org: TODO Institute
-  start: "2020-03"
-  end: "2021-08"
-  place: TODO City
+  role: Founding AI Researcher
+  org: nolabs.ai
+  start: 2026-02
+  end: null
+  place: null
   url: null
-  note: null
-
+  note: Post-training a security-aware agent with synthetic data; contributions to the open-source
+    projects nono and deepfabric.
+- kind: employment
+  role: AI Scientist
+  org: AstraZeneca
+  start: 2026-06
+  end: 2026-09
+  place: null
+  url: null
+  note: Developing a self-improving biomedical AI co-scientist and designing tiered bioinformatics
+    tasks and rubrics to evaluate agent performance.
+- kind: employment
+  role: AI Researcher
+  org: INIA Biosciences
+  start: 2023-12
+  end: 2024-07
+  place: null
+  url: null
+  note: Predicting psoriasis progression from skin photos using contrastive learning; delivered
+    an end-to-end pipeline with a graphical interface for an investor demo.
 - kind: education
-  role: TODO MSc in ...
-  org: TODO University
-  start: "2018-09"
-  end: "2020-02"
-  place: TODO City
+  role: DPhil in Medical Sciences - Computational Biology
+  org: University of Oxford
+  start: 2023-10
+  end: 2027-07
+  place: Oxford
   url: null
-  note: null
+  note: 'Primary project: using deep learning to predict spatial transcriptomics from gut
+    histology.'
+- kind: employment
+  role: AI Research Associate
+  org: Equitech Futures
+  start: 2022-10
+  end: 2023-06
+  place: null
+  url: null
+  note: Predicting breast cancer stages from histology; led an international team of four;
+    4th place in the global Nightingale Breast Cancer Data Challenge.
+- kind: education
+  role: BSc in Medical Biosciences
+  org: Imperial College London
+  start: 2020-10
+  end: 2023-06
+  place: London
+  url: null
+  note: First Class Honours (76.4%); two Academic Excellence Prizes and three Best Module
+    Prizes.

@@ -1,13 +1,13 @@
 ---
-title: "TODO your name"
-subtitle: "TODO your affiliation"
+title: "Kexin Xu"
+subtitle: "University of Oxford"
 title-block-style: none
 format:
   html:
     page-layout: full
 ---
 
-**TODO** one paragraph about who you are and what you work on.
+Kexin Xu is a DPhil student in Medical Sciences (Computational Biology) at the University of Oxford, working on deep learning to predict spatial transcriptomics from gut histology. They have worked on agentic AI, LLM post-training and multi-omics as an AI Scientist at AstraZeneca, a Founding AI Researcher at nolabs.ai and an AI Researcher at INIA Biosciences. Kexin holds a first-class BSc in Medical Biosciences from Imperial College London and is a Clarendon Scholar.
 
 ## Selected projects
 

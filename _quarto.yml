@@ -23,17 +23,17 @@ project:
     - assets/graph/graph.json
 
 website:
-  title: "TODO your name"
+  title: "Kexin Xu"
   # One line about the person, used by search engines and when the link is shared.
-  description: "TODO one line about what you work on"
+  description: "Kexin Xu is a DPhil student in Medical Sciences (Computational Biology) at the University of Oxford, working on deep learning to predict spatial transcriptomic…"
   search: false
   # A docked profile card on the left and the sections beside it: the layout of a printed
   # academic CV, kept on screen while you read. No photograph: a CV uploads no picture, and
   # a stranger's face on somebody else's site is worse than no face at all.
   sidebar:
     - id: profile
-      title: "TODO your name"
-      subtitle: "TODO your affiliation"
+      title: "Kexin Xu"
+      subtitle: "University of Oxford"
       style: docked
       collapse-level: 1
       contents:
@@ -45,9 +45,9 @@ website:
           contents: projects
         - href: skills.qmd
           text: Skills
-      tools: []  # filled from content/person.yml links
+      tools: []
   page-footer:
-    left: "TODO your name"
+    left: "Kexin Xu"
     center: "Built from a CV: every page is generated from one data file, not typed in HTML."
     right: ""
 format:

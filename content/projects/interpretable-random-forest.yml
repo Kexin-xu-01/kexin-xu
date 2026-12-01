@@ -1,0 +1,14 @@
+id: interpretable-random-forest
+title: Developing an interpretable random forest for correlated biomedical data
+short: Interpretable forest
+summary: A model for classifying correlated biomedical data whose decisions are made easier
+  to interpret, applied to NMR metabolomics data.
+start: 2021-07
+end: 2021-10
+skills:
+- interpretability
+evidence:
+  interpretability: Enhanced the interpretability of classification models on NMR metabolomics
+    data.
+artifacts: []
+page: null

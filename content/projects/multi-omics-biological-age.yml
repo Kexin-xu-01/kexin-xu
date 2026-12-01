@@ -1,0 +1,24 @@
+id: multi-omics-biological-age
+title: Developing multi-omics predictors of biological age
+short: Multi-omics ageing
+summary: Builds a multivariate predictor of biological age from epigenomic and metabolomic
+  data, and includes an automatic feature selection tool for interpretability and feature
+  stability.
+start: 2022-10
+end: 2024-12
+skills:
+- multi-omics
+- r
+- hpc
+- git
+- statistical-modelling
+- interpretability
+evidence:
+  multi-omics: Used statistical models on epigenomics and metabolomics data to build a multivariate
+    age predictor.
+  statistical-modelling: Used various statistical models on epigenomics and metabolomics data
+    to build a multivariate age predictor.
+  interpretability: Implemented an automatic feature selection tool for interpretability and
+    feature stability.
+artifacts: []
+page: null

@@ -1,0 +1,16 @@
+id: cardiomegaly-diagnosis-system
+title: Developing an AI diagnosis system for cardiomegaly detection and report generation
+short: Cardiomegaly AI
+summary: An AI system that detects cardiomegaly on X-rays and generates radiology reports.
+  Disease labels for the images were produced by applying named entity recognition to radiology
+  reports.
+start: 2023-06
+end: 2023-10
+skills:
+- nlp
+- pytorch
+evidence:
+  nlp: Applied named entity recognition on radiology reports to generate disease labels for
+    X-ray images.
+artifacts: []
+page: null

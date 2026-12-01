@@ -1,31 +1,72 @@
-# content/skills.yml — the complete skill vocabulary. Owner: A.
-#
-# This list is closed: every skill id used in content/projects/*.yml must appear here.
-# id:       lowercase, hyphenated, no spaces. Never change an id once a project uses it.
-# label:    what a human reads.
-# category: language | method | tool | domain | soft
-#
-# Write the ids yourself from the CV. Then ask your agent to look for variants it has
-# merged (e.g. "Python", "python", "Python (advanced)") and check you agree.
-
 - id: python
   label: Python
+  what: A general-purpose programming language widely used for data work and modelling.
   category: language
-
 - id: r
   label: R
+  what: A programming language and environment built for statistical analysis and graphics.
   category: language
-
-- id: statistics
-  label: Statistics
-  category: method
-
-- id: gis
-  label: GIS
+- id: pytorch
+  label: PyTorch
+  what: An open-source framework for building and training deep neural networks.
   category: tool
-
-- id: science-communication
-  label: Science communication
-  category: soft
-
-# TODO: replace all of the above with your own list.
+- id: tensorflow
+  label: TensorFlow
+  what: An open-source library for building and training machine-learning models.
+  category: tool
+- id: scikit-learn
+  label: scikit-learn
+  what: A Python library of ready-made tools for classical machine learning.
+  category: tool
+- id: computer-vision
+  label: Computer vision
+  what: Computational methods that extract information from images.
+  category: method
+- id: digital-pathology
+  label: Digital pathology
+  what: Analysis of digitised tissue slides with computational and AI methods.
+  category: domain
+- id: bioinformatics
+  label: Bioinformatics
+  what: Computational analysis of biological data such as gene expression.
+  category: domain
+- id: multi-omics
+  label: Multi-omics
+  what: Combining several molecular data types, for example RNA, proteins and metabolites.
+  category: domain
+- id: hpc
+  label: HPC
+  what: 'High-performance computing: large jobs run on shared clusters of machines.'
+  category: tool
+- id: git
+  label: Git
+  what: A version control system that tracks code changes and supports collaboration.
+  category: tool
+- id: linux-shell
+  label: Linux shell
+  what: The command line of Unix-like systems, used to run and chain programs.
+  category: tool
+- id: interpretability
+  label: Interpretability
+  what: Methods that explain why a model produced a particular prediction.
+  category: method
+- id: statistical-modelling
+  label: Statistical modelling
+  what: Fitting mathematical models to data to estimate effects and uncertainty.
+  category: method
+- id: protein-structure-prediction
+  label: Protein structure prediction
+  what: Predicting the three-dimensional shape of a protein from its sequence.
+  category: method
+- id: nlp
+  label: NLP
+  what: Computational methods for extracting information from written text.
+  category: method
+- id: agentic-ai
+  label: Agentic AI
+  what: AI systems that plan and use tools to carry out multi-step tasks.
+  category: domain
+- id: llm-post-training
+  label: LLM post-training
+  what: Further training of a pretrained language model to specialise its behaviour.
+  category: method

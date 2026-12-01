@@ -1,0 +1,24 @@
+id: spatial-transcriptomics-from-histology
+title: Using deep learning to predict spatial transcriptomics from gut histology
+short: ST from histology
+summary: Predicts spatial transcriptomics from gut histology images with deep learning. The
+  work adapted an end-to-end workflow of preprocessing, image alignment and tissue segmentation,
+  and reached state-of-the-art biomarker prediction performance using 27 histology foundation
+  models.
+start: null
+end: null
+skills:
+- digital-pathology
+- computer-vision
+- pytorch
+- scikit-learn
+- git
+- linux-shell
+- hpc
+evidence:
+  digital-pathology: Primary DPhil project predicting spatial transcriptomics from gut histology,
+    presented at AstraZeneca Digital Pathology Journal Club and at ECDP and ISBC.
+  computer-vision: Adapted an end-to-end workflow covering preprocessing, image alignment
+    and tissue segmentation.
+artifacts: []
+page: null
