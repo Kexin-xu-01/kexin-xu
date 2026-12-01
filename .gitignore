@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/
+build/
+_site/
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb
+build/
+_site/
+
+# single-file preview of the graph, built by scripts/build_standalone.py
+graph-demo*.html

@@ -1,0 +1,68 @@
+# Site build configuration. Owner: B. Do not edit if you are A or C.
+#
+# This file is the group's own _quarto.yml with one person taken out of it. Everything that
+# was about that author — the name, the headline, the photograph, the ORCID and LinkedIn
+# links — is a "TODO" here instead, and the workshop's site generator fills those from the
+# visitor's own CV. See app/README.md for the list, and app/make_template.py for the making.
+#
+# Build it by hand? Replace every TODO yourself and delete this note.
+
+project:
+  type: website
+  output-dir: _site
+  # Data -> generated .qmd before every render: assemble.py writes build/site-data.json,
+  # render_pages.py writes the project pages and the partials the pages below include.
+  pre-render: scripts/prerender.sh
+  render:
+    - "*.qmd"
+    - "projects/*.qmd"
+  # Fetched at view time by assets/js/graph.js, so it must reach _site/ even though no page
+  # links to it. Kept in git (not in build/, which is ignored) so the page works when the graph
+  # has not been rebuilt; scripts/build_graph.py rewrites it, --check catches drift.
+  resources:
+    - assets/graph/graph.json
+
+website:
+  title: "TODO your name"
+  # One line about the person, used by search engines and when the link is shared.
+  description: "TODO one line about what you work on"
+  search: false
+  # A docked profile card on the left and the sections beside it: the layout of a printed
+  # academic CV, kept on screen while you read. No photograph: a CV uploads no picture, and
+  # a stranger's face on somebody else's site is worse than no face at all.
+  sidebar:
+    - id: profile
+      title: "TODO your name"
+      subtitle: "TODO your affiliation"
+      style: docked
+      collapse-level: 1
+      contents:
+        - href: index.qmd
+          text: Home
+        - href: timeline.qmd
+          text: Timeline
+        - section: "Projects"
+          contents: projects
+        - href: skills.qmd
+          text: Skills
+      tools: []  # filled from content/person.yml links
+  page-footer:
+    left: "TODO your name"
+    center: "Built from a CV: every page is generated from one data file, not typed in HTML."
+    right: ""
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: [cosmo, assets/css/dark.scss] # follows the reader's system setting, no JavaScript
+    css: assets/css/theme.css
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    grid:
+      body-width: 740px
+      sidebar-width: 300px
+      margin-width: 0px
+
+# Design tokens live in assets/css/theme.css. Change colour and spacing there, not in
+# individual pages, or the three of us will produce three different sites.

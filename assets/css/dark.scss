@@ -1,0 +1,13 @@
+/* Dark theme: only the Bootstrap variables that need to change. The site's own tokens are
+   overridden in theme.css, in a prefers-color-scheme block, so both halves follow the reader's
+   system setting without a line of JavaScript. */
+
+/*-- scss:defaults --*/
+$body-bg: #16171a;
+$body-color: #e6e6e8;
+$link-color: #6cc3b8;
+$border-color: #2c2f33;
+$table-color: #e6e6e8;
+
+/*-- scss:rules --*/
+.navbar, .sidebar, .quarto-title-banner { background-color: transparent; }

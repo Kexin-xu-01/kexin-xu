@@ -1,0 +1,31 @@
+# content/skills.yml — the complete skill vocabulary. Owner: A.
+#
+# This list is closed: every skill id used in content/projects/*.yml must appear here.
+# id:       lowercase, hyphenated, no spaces. Never change an id once a project uses it.
+# label:    what a human reads.
+# category: language | method | tool | domain | soft
+#
+# Write the ids yourself from the CV. Then ask your agent to look for variants it has
+# merged (e.g. "Python", "python", "Python (advanced)") and check you agree.
+
+- id: python
+  label: Python
+  category: language
+
+- id: r
+  label: R
+  category: language
+
+- id: statistics
+  label: Statistics
+  category: method
+
+- id: gis
+  label: GIS
+  category: tool
+
+- id: science-communication
+  label: Science communication
+  category: soft
+
+# TODO: replace all of the above with your own list.

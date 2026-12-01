@@ -1,0 +1,124 @@
+---
+title: "Timeline"
+subtitle: "Education and employment, newest first"
+---
+
+<!-- Owner: B (pages). Reads build/site-data.json — or examples/sample-data.json
+     while A's real data does not exist yet — and writes plain HTML at build time,
+     so the page needs no script in the visitor's browser and prints on paper.
+     Only the fields in docs/CONTRACT.md are read: kind, role, org, start, end,
+     place, url, note. -->
+
+```{python}
+#| echo: false
+#| output: asis
+
+import json
+from datetime import date
+from html import escape
+from pathlib import Path
+
+# A's file if it is there, the fake one until then. Same shape, per the contract.
+DATA_FILE = Path("build/site-data.json")
+if not DATA_FILE.exists():
+    DATA_FILE = Path("examples/sample-data.json")
+
+entries = json.loads(DATA_FILE.read_text())["timeline"]
+
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+               "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def months_since_year_zero(value):
+    """Turn "2021-09" ("2021", or None = still going) into a number of months.
+
+    Dates then compare like numbers, and a bar can be drawn from the difference.
+    """
+    if value is None:
+        today = date.today()
+        return today.year * 12 + today.month - 1
+    year, _, month = str(value).partition("-")
+    return int(year) * 12 + (int(month) - 1 if month else 0)
+
+
+def readable(value):
+    """'2021-09' -> 'Sep 2021'; '2021' -> '2021'; None -> 'present'."""
+    if value is None:
+        return "present"
+    year, _, month = str(value).partition("-")
+    if month:
+        return f"{MONTH_NAMES[int(month) - 1]} {year}"
+    return year
+
+
+# --- the chart: one bar per entry, overlapping entries on separate lanes ------
+
+spans = [(months_since_year_zero(e["start"]), months_since_year_zero(e["end"]), e)
+         for e in entries]
+first_month = min(start for start, _, _ in spans)
+last_month = max(end for _, end, _ in spans) + 1
+total_months = max(last_month - first_month, 1)
+
+lanes = []      # each lane holds (left %, width %, entry)
+lane_ends = []  # the month the last bar in that lane finishes at
+for start, end, entry in sorted(spans, key=lambda span: span[0]):
+    left = 100 * (start - first_month) / total_months
+    width = max(100 * (end - start + 1) / total_months, 2)
+    for lane in range(len(lane_ends)):
+        if start >= lane_ends[lane]:      # that lane is free again
+            lane_ends[lane] = end + 1
+            lanes[lane].append((left, width, entry))
+            break
+    else:                                 # every lane is still busy: open a new one
+        lanes.append([(left, width, entry)])
+        lane_ends.append(end + 1)
+
+chart_rows = []
+for lane in lanes:
+    bars = []
+    for left, width, entry in lane:
+        text = f"{readable(entry['start'])} – {readable(entry['end'])}"
+        bars.append(
+            f'<div class="timeline-bar timeline-bar--{escape(entry["kind"])}"'
+            f' style="left: {left:.2f}%; width: {width:.2f}%"'
+            f' title="{escape(entry["role"])} — {escape(entry["org"])}">{escape(text)}</div>'
+        )
+    chart_rows.append(f'<div class="timeline-lane">{"".join(bars)}</div>')
+
+chart = (
+    '<div class="timeline-chart-wrap"><div class="timeline-chart">'
+    + "".join(chart_rows)
+    + "</div></div>"
+    '<p class="timeline-legend">'
+    '<span class="timeline-legend-item timeline-legend-item--education">education</span>'
+    '<span class="timeline-legend-item timeline-legend-item--employment">employment</span>'
+    "</p>"
+)
+
+# --- the list: in the order A put the entries in the file ---------------------
+
+items = []
+for entry in entries:
+    org = escape(entry["org"])
+    if entry.get("url"):
+        org = f'<a href="{escape(entry["url"])}">{org}</a>'
+
+    place = (f'<p class="timeline-place">{escape(entry["place"])}</p>'
+             if entry.get("place") else "")
+    note = (f'<p class="timeline-note">{escape(entry["note"])}</p>'
+            if entry.get("note") else "")
+
+    items.append(
+        f'<li><div class="timeline-entry">'
+        f'<p class="timeline-dates">{readable(entry["start"])} – {readable(entry["end"])}</p>'
+        f'<div class="timeline-body">'
+        f'<p class="timeline-kind timeline-kind--{escape(entry["kind"])}">'
+        f'{escape(entry["kind"])}</p>'
+        f'<h3 class="timeline-role">{escape(entry["role"])}</h3>'
+        f'<p class="timeline-org">{org}</p>{place}{note}'
+        f'</div></div></li>'
+    )
+
+print(chart)
+print(f'<ol class="timeline">{"".join(items)}</ol>')
+```

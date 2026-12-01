@@ -1,0 +1,12 @@
+# content/person.yml — whom the site is about. Owner: A.
+# Replace every TODO. Links are free-form: any key you like, URL as value.
+
+name: TODO your full name, as you want it on the site
+affiliation: TODO department, university
+email: TODO you@university.edu
+
+links:
+  orcid: TODO https://orcid.org/0000-...
+  github: TODO https://github.com/...
+  scholar: TODO https://scholar.google.com/citations?user=... # manual, there is no API
+  linkedin: TODO https://www.linkedin.com/in/...

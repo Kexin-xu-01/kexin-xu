@@ -1,0 +1,27 @@
+# Template — copy to <id>.yml and edit. Owner: A.
+# The "_" prefix means this file is not published as a project.
+
+id: example-project-id # must equal the file name without .yml
+title: TODO Project title as it should appear
+summary: TODO one or two sentences, shown on the front page and as the page subtitle
+
+start: "2021-10"
+end: "2023-06" # or null if ongoing
+
+skills: # ids from content/skills.yml only
+  - python
+  - statistics
+
+artifacts: # type: doi | pdf | poster | slides | code | dataset | video | other
+  - type: doi
+    value: TODO 10.5281/zenodo.0000000
+    title: Paper
+    url: TODO https://doi.org/...
+    thumb: null
+  - type: code
+    value: TODO user/repo
+    title: Code
+    url: TODO https://github.com/user/repo
+    thumb: null
+    # Big files (PDFs, PPTX) live in data/ or shared/, not in git. Either link out
+    # (url) or keep a small thumbnail (thumb) and let B's template embed it.

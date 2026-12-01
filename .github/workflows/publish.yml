@@ -1,0 +1,103 @@
+# Publishes the site to GitHub Pages (https://<user>.github.io/<repo>/).
+# Owner: B — deployment is B's integration step in plan.md, phase 3.
+#
+# The group's git server (git.gcp.pupe.dk) stays the source of truth. A copy of this
+# repository lives on GitHub, and every push to its `main` branch renders the site with
+# Quarto and publishes it. No other branch publishes anything.
+#
+# One setting, once, in the GitHub repository itself: Settings -> Pages -> Source:
+# "GitHub Actions". How the whole setup works is in docs/DEPLOY.md.
+
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also startable by hand, from the Actions tab on GitHub
+
+permissions:
+  contents: read
+  pages: write # publish to GitHub Pages
+  id-token: write # proves to GitHub that this run is the one publishing
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # timeline.qmd reads the data with a Python code chunk; that needs a kernel.
+      - name: Install the Python kernel Quarto runs chunks in
+        run: pip install jupyter
+
+      # build/site-data.json is generated and never committed, so it is made here.
+      # While content/ still holds the TODO templates, the sample data is published
+      # instead: a public page should not read "TODO your full name".
+      - name: Make the site data
+        run: |
+          mkdir -p build
+          python scripts/assemble.py || true
+          if [ ! -s build/site-data.json ] || grep -q TODO build/site-data.json; then
+            echo "content/ still holds TODOs: publishing examples/sample-data.json"
+            cp examples/sample-data.json build/site-data.json
+          else
+            echo "publishing the data assembled from content/"
+          fi
+          python scripts/validate_data.py --data build/site-data.json
+
+      # Quarto fixes the list of pages it will render *before* the pre-render step runs, so
+      # pages that do not exist yet are not rendered on a first build. A freshly generated
+      # site is exactly that case: make the pages and the graph here, before `quarto render`.
+      - name: Make the pages and the graph
+        run: |
+          python scripts/build_graph.py
+          python scripts/render_pages.py
+
+      - name: Render the site
+        run: quarto render
+
+      # A site must never go public saying "TODO your name". That is what a skeleton newer
+      # than the service filling it looks like, and it is silent: the build succeeds, the
+      # pages are the right person's, and only the profile card is a placeholder. Fail here,
+      # where the red cross is visible, instead of publishing it.
+      - name: Refuse to publish a placeholder
+        run: |
+          if grep -rEl "TODO your name|TODO your affiliation|TODO one line about|>TODO<" \
+               _site --include="*.html"; then
+            echo "::error::The site still contains template placeholders. Not publishing."
+            echo "The CV's content is there; the skeleton's TODO fields were not filled."
+            exit 1
+          fi
+          echo "no placeholders in the rendered site"
+
+      - name: Prepare the rendered site for GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the rendered site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5

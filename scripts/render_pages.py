@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""build/site-data.json -> the data-driven pages of the site. Owner: B.
+
+Quarto cannot loop over data rows, so this script writes small .qmd partials that the
+hand-written pages include, plus one real page per project. Everything it writes is generated:
+it lives in `_generated/` and `projects/<id>.qmd`, both git-ignored, and runs before every
+render via `_quarto.yml` -> `project: pre-render`.
+
+    python scripts/render_pages.py          # after scripts/assemble.py
+    quarto render                           # runs it for you
+"""
+from __future__ import annotations
+
+import html
+import json
+import math
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "build" / "site-data.json"
+GEN = ROOT / "_generated"
+PROJECTS = ROOT / "content" / "projects"
+
+WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def when(value: str | None) -> str:
+    if not value:
+        return "present"
+    year, _, month = value.partition("-")
+    return f"{MONTHS[int(month) - 1]} {year}" if month else year
+
+
+def word(count: int) -> str:
+    """Five projects read better than 5 projects; above ten, the number is clearer."""
+    return WORDS[count] if count < len(WORDS) else str(count)
+
+
+def span(start: str | None, end: str | None) -> str:
+    return f"{when(start)} – {when(end)}"
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value))
+
+
+def sort_key(entry: dict) -> str:
+    """Newest first; an ongoing entry sorts above everything that started before it."""
+    return entry.get("start") or "0000"
+
+
+# ---------------------------------------------------------------- pieces of markup
+
+def chip_row(skill_ids: list[str], labels: dict[str, str], cats: dict[str, str]) -> str:
+    if not skill_ids:
+        return ""
+    chips = "".join(
+        f'<span class="chip chip--{cats[s]}">{esc(labels[s])}</span>' for s in skill_ids
+    )
+    return f'<p class="chips">{chips}</p>'
+
+
+def timeline_items(entries: list[dict]) -> str:
+    rows = []
+    for entry in entries:
+        kind = entry["kind"]
+        note = f'<p class="timeline__note">{esc(entry["note"])}</p>' if entry.get("note") else ""
+        place = f'<span class="timeline__place">{esc(entry["place"])}</span>' if entry.get("place") else ""
+        rows.append(
+            f'<li class="timeline__item">'
+            f'<span class="timeline__when">{esc(span(entry["start"], entry["end"]))}</span>'
+            f'<span class="timeline__body">'
+            f'<span class="kind kind--{kind}">{"Education" if kind == "education" else "Employment"}</span>'
+            f'<strong>{esc(entry["role"])}</strong>'
+            f'<span class="timeline__org">{esc(entry["org"])}</span>{place}{note}'
+            f"</span></li>"
+        )
+    return f'<ol class="timeline">{"".join(rows)}</ol>'
+
+
+def project_card(project: dict, labels, cats, href_prefix: str = "") -> str:
+    outputs = len(project["artifacts"])
+    outputs_text = f"{outputs} output{'s' if outputs != 1 else ''}" if outputs else "in progress"
+    return (
+        f'<a class="card" href="{esc(href_prefix + project["id"])}.html">'
+        f'<span class="card__when">{esc(span(project["start"], project["end"]))}</span>'
+        f'<span class="card__title">{esc(project["title"])}</span>'
+        f'<span class="card__summary">{esc(project["summary"])}</span>'
+        f"{chip_row(project['skills'], labels, cats)}"
+        f'<span class="card__meta">{esc(outputs_text)}</span>'
+        f"</a>"
+    )
+
+
+def artifacts_block(artifacts: list[dict]) -> str:
+    if not artifacts:
+        return '<p class="muted">No paper, poster, code or dataset attached to this project yet.</p>'
+    items = []
+    for a in artifacts:
+        badge = f'<span class="artifact__type">{esc(a["type"])}</span>'
+        title = esc(a.get("title") or a.get("value") or "output")
+        if a.get("url"):
+            items.append(f'<li class="artifact">{badge}<a href="{esc(a["url"])}">{title}</a></li>')
+        else:
+            items.append(f'<li class="artifact">{badge}<span>{title}</span></li>')
+    return f'<ul class="artifact-grid">{"".join(items)}</ul>'
+
+
+def project_body(project_id: str) -> str:
+    """The prose from content/projects/<id>.md, without its own H1 (the page title repeats it)."""
+    path = PROJECTS / f"{project_id}.md"
+    if not path.exists():
+        return ""
+    text = path.read_text(encoding="utf-8")
+    return re.sub(r"^#\s+.*?\n", "", text, count=1).strip()
+
+
+PERIOD_FILE = ROOT / "content" / "periods.yml"
+
+
+def periods(projects: list[dict]) -> list[tuple[str, str, str]]:
+    """The tabs of the projects page: (key, label, since), newest first.
+
+    A site like ours can name them after the places: `content/periods.yml` says so, and
+    this file never has to know whose site it is.
+
+        - key: recent
+          label: "Since 2025"
+          since: "2025"
+        - key: earlier
+          label: "2016–2024"
+          since: "0000"
+
+    Without that file the tabs are made from the data: one per group of start years.
+    A site generated from a stranger's CV therefore gets that person's years, never
+    somebody else's cities.
+    """
+    if PERIOD_FILE.exists():
+        custom = yaml.safe_load(PERIOD_FILE.read_text(encoding="utf-8")) or []
+        return [(str(p["key"]), str(p["label"]), str(p.get("since") or "0000")) for p in custom]
+
+    years = sorted({(p.get("start") or "")[:4] for p in projects if p.get("start")}, reverse=True)
+    if not years:
+        return [("all", "All projects", "0000")]
+    size = max(1, math.ceil(len(years) / 3))
+    groups = [years[i:i + size] for i in range(0, len(years), size)][:3]
+    out = []
+    for index, group in enumerate(groups):
+        newest, oldest = group[0], group[-1]
+        if index == 0:
+            label = f"Since {newest}"
+        else:
+            label = newest if newest == oldest else f"{oldest}–{newest}"
+        out.append((f"period-{index}", label, oldest if index + 1 < len(groups) else "0000"))
+    return out
+
+
+def period_of(project: dict, periods_: list[tuple[str, str, str]]) -> str:
+    """Which tab of the projects page the project belongs to, judged by when it started."""
+    start = project.get("start") or ""
+    for key, _, since in periods_[:-1]:
+        if start >= since:
+            return key
+    return periods_[-1][0]
+CATEGORIES = [
+    ("language", "Languages"),
+    ("method", "Methods"),
+    ("tool", "Tools"),
+    ("domain", "Fields"),
+    ("soft", "Working with people"),
+]
+
+
+# ---------------------------------------------------------------- writing the pages
+
+def write(path: Path, text: str, generated: bool = True) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = text.strip() + "\n"
+    if generated:
+        body = (
+            f"<!-- GENERATED by scripts/render_pages.py from build/site-data.json.\n"
+            f"     Do not edit: the next render overwrites it. Change content/ or the script. -->\n"
+            f"{body}"
+        )
+    path.write_text(body, encoding="utf-8")
+
+
+def clean(gen: Path) -> None:
+    """Remove partials from an earlier run, so a renamed tab cannot leave an orphan behind."""
+    if gen.exists():
+        for path in gen.glob("*.qmd"):
+            path.unlink()
+
+
+def main() -> int:
+    if not DATA.exists():
+        print(f"no {DATA.relative_to(ROOT)} - run scripts/assemble.py first", file=sys.stderr)
+        return 1
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    clean(GEN)
+    labels = {s["id"]: s["label"] for s in data["skills"]}
+    cats = {s["id"]: s["category"] for s in data["skills"]}
+    projects = sorted(data["projects"], key=sort_key, reverse=True)
+    timeline = sorted(data["timeline"], key=sort_key, reverse=True)
+
+    # front page: three selected projects (A's choice: one from each period) and the last three entries
+    selected = ["greenspace-childhood-weight", "atrial-fibrillation-sdoh", "extreme-heat-cardiovascular"]
+    selected = [p for p in selected if any(q["id"] == p for q in projects)] or [p["id"] for p in projects[:3]]
+    featured = [q for pid in selected for q in projects if q["id"] == pid]
+    write(
+        GEN / "front-projects.qmd",
+        f'<div class="card-grid">'
+        f'{"".join(project_card(p, labels, cats, "projects/") for p in featured)}</div>',
+    )
+    write(GEN / "front-timeline.qmd", timeline_items(timeline[:3]))
+
+    # projects page: one tab per period, and the page itself, so the tabs follow the data
+    tabs = periods(projects)
+    written = []
+    for key, label, _ in tabs:
+        cards = [p for p in projects if period_of(p, tabs) == key]
+        body = "\n".join(project_card(p, labels, cats) for p in cards) or '<p class="muted">Nothing here yet.</p>'
+        write(GEN / f"cards-{key}.qmd", f'<div class="card-grid">{body}</div>')
+        written.append(f"## {label}\n\n{{{{< include ../_generated/cards-{key}.qmd >}}}}\n\n")
+    write(
+        ROOT / "projects" / "index.qmd",
+        f"""<!-- GENERATED by scripts/render_pages.py from build/site-data.json.
+     Do not edit: the next render overwrites it. Change content/ or the script. -->
+---
+title: "All projects"
+subtitle: "{word(len(projects)).capitalize()} project{'s' if len(projects) != 1 else ''}, newest first — one page each"
+format:
+  html:
+    page-layout: full
+---
+
+::: {{.panel-tabset}}
+
+{''.join(written)}
+:::
+
+::: {{.callout-note appearance="simple"}}
+Each card opens the project's page: what it was, the skills it used, and every paper,
+poster or dataset that came out of it.
+:::
+""",
+        generated=False,
+    )
+
+    # skills page: the graph shell stays empty for C; this table is the readable fallback
+    for cat, _ in CATEGORIES:
+        rows = []
+        for skill in [s for s in data["skills"] if s["category"] == cat]:
+            used = [
+                next(p["title"] for p in projects if p["id"] == e["project"])
+                for e in data["edges"]
+                if e["skill"] == skill["id"]
+            ]
+            cells = "".join(f'<span class="chip chip--{cat}">{esc(t)}</span>' for t in used)
+            rows.append(
+                f'<tr><td><strong>{esc(skill["label"])}</strong></td>'
+                f'<td class="num">{len(used)}</td><td>{cells or "<em>no project yet</em>"}</td></tr>'
+            )
+        write(
+            GEN / f"skills-{cat}.qmd",
+            f'<table class="skills-table"><thead><tr><th>Skill</th><th>Projects</th>'
+            f"<th>Used in</th></tr></thead><tbody>{''.join(rows)}</tbody></table>",
+        )
+
+    # one page per project
+    for project in projects:
+        pid = project["id"]
+        body = project_body(pid)
+        write(
+            ROOT / "projects" / f"{pid}.qmd",
+            f"""# GENERATED by scripts/render_pages.py from build/site-data.json and
+# content/projects/{pid}.md. Do not edit: the next render overwrites it.
+---
+title: "{project['title']}"
+subtitle: "{span(project['start'], project['end'])}"
+---
+
+{chip_row(project['skills'], labels, cats)}
+
+{body}
+
+## Output
+
+{artifacts_block(project['artifacts'])}
+""",
+            generated=False,
+        )
+
+    print(
+        f"render_pages: {len(projects)} project pages, "
+        f"{len(list(GEN.glob('*.qmd')))} partials for {len(timeline)} timeline entries"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,32 @@
+# content/timeline.yml — education and employment. Owner: A.
+#
+# kind:  "education" or "employment"
+# start/end: "YYYY-MM" or "YYYY".   end: null  means ongoing ("present").
+# The order in this file is the order on the page: newest first.
+
+- kind: education
+  role: TODO PhD in ...
+  org: TODO University
+  start: "2021-09"
+  end: null
+  place: TODO City
+  url: null
+  note: TODO one line, or null
+
+- kind: employment
+  role: TODO Research Assistant
+  org: TODO Institute
+  start: "2020-03"
+  end: "2021-08"
+  place: TODO City
+  url: null
+  note: null
+
+- kind: education
+  role: TODO MSc in ...
+  org: TODO University
+  start: "2018-09"
+  end: "2020-02"
+  place: TODO City
+  url: null
+  note: null

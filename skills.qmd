@@ -1,0 +1,75 @@
+---
+title: "Skills"
+subtitle: "Which skills, which projects, and how each was used"
+format:
+  html:
+    page-layout: full
+    css: assets/css/graph.css
+---
+
+```{=html}
+<div class="graph-toolbar">
+  <input id="graph-search" type="search" placeholder="Find a skill…" aria-label="Find a skill">
+  <button class="graph-filter" data-graph-filter="all" aria-pressed="true">All</button>
+  <button class="graph-filter" data-graph-filter="language" aria-pressed="false">Language</button>
+  <button class="graph-filter" data-graph-filter="method" aria-pressed="false">Method</button>
+  <button class="graph-filter" data-graph-filter="tool" aria-pressed="false">Tool</button>
+  <button class="graph-filter" data-graph-filter="domain" aria-pressed="false">Domain</button>
+  <button class="graph-filter" data-graph-filter="soft" aria-pressed="false">Soft</button>
+  <span class="graph-stats" id="graph-stats"></span>
+</div>
+
+<div id="skill-graph" class="skill-graph"
+     aria-label="Graph of skills and the projects that use them. Use the arrow keys to move between skills and see the details below, or use the table at the end of the page."
+     role="application"></div>
+
+<div id="graph-tooltip" class="graph-tooltip" hidden></div>
+
+<section id="graph-panel" class="graph-panel" aria-live="polite" aria-atomic="false"></section>
+
+<p id="graph-notice" class="graph-notice" hidden></p>
+```
+
+```{=html}
+<details>
+  <summary>The same data as a table</summary>
+  <div id="graph-table"></div>
+</details>
+```
+
+```{=html}
+<script src="assets/js/vendor/cytoscape.min.js"></script>
+<script src="assets/js/graph-data.js"></script>
+<script src="assets/js/graph.js"></script>
+```
+
+## By area
+
+::: {.panel-tabset}
+
+## Methods
+
+{{< include _generated/skills-method.qmd >}}
+
+## Fields
+
+{{< include _generated/skills-domain.qmd >}}
+
+## Languages
+
+{{< include _generated/skills-language.qmd >}}
+
+## Tools
+
+{{< include _generated/skills-tool.qmd >}}
+
+## Working with people
+
+{{< include _generated/skills-soft.qmd >}}
+
+:::
+
+::: {.callout-note appearance="simple"}
+A skill with no project behind it is not listed: every line in these tables is a claim the site
+can point at a project for.
+:::

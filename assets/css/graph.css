@@ -1,0 +1,283 @@
+/* Graph page styles. Owner: C — B may fold these into theme.css.
+   Colours come from the tokens in theme.css, so the graph follows a change of palette.
+   Nothing here hard-codes a hex value that also exists as a token. */
+
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.graph-toolbar input[type="search"] {
+  flex: 1 1 12rem;
+  min-width: 9rem;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.graph-filter {
+  padding: 0.25rem 0.7rem;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.graph-filter:hover,
+.graph-filter:focus-visible {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.graph-filter[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.graph-stats {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* The canvas. Height is fixed so the page does not jump while the data loads. */
+.skill-graph {
+  position: relative;
+  height: min(62vh, 520px);
+  margin: var(--space-2) 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  outline: none;
+}
+
+.skill-graph:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.graph-empty {
+  padding: var(--space-3);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* The hover preview. pointer-events: none, or it would steal the hover it belongs to. */
+.graph-tooltip {
+  position: absolute;
+  z-index: 30;
+  max-width: 20rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.graph-tooltip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.graph-tooltip strong {
+  font-size: 0.86rem;
+}
+
+.graph-tooltip-tag {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Four lines, each clamped: a long sentence is cut with an ellipsis instead of growing the box,
+   so the preview keeps the same footprint whatever the content says. */
+.graph-tooltip-what,
+.graph-tooltip-where,
+.graph-tooltip-usage,
+.graph-tooltip-foot {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0.3rem 0 0;
+}
+
+.graph-tooltip-what { color: var(--ink-soft); -webkit-line-clamp: 2; }
+
+.graph-tooltip-where {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  -webkit-line-clamp: 1;
+}
+
+.graph-tooltip-where::before { content: "\2014\00a0"; }
+
+.graph-tooltip-usage { -webkit-line-clamp: 2; }
+.graph-tooltip-usage.is-missing { color: var(--ink-soft); font-style: italic; }
+
+.graph-tooltip-foot {
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  -webkit-line-clamp: 1;
+}
+
+.graph-panel-what {
+  margin: 0.2rem 0 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+/* The detail panel: hover shows a line, clicking opens this. */
+.graph-panel {
+  min-height: 4.5rem;
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-2);
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.graph-panel-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.graph-panel-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.graph-panel-meta,
+.graph-panel-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.graph-panel-sub {
+  margin: 0.9rem 0 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.graph-panel-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.graph-panel-list > li {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.graph-panel-list > li:first-child { border-top: none; }
+
+.graph-panel-dates,
+.graph-panel-evidence,
+.graph-panel-summary,
+.graph-panel-link {
+  display: block;
+  font-size: 0.84rem;
+}
+
+.graph-panel-dates { color: var(--ink-soft); font-size: 0.78rem; }
+.graph-panel-evidence { margin: 0.15rem 0 0; color: var(--ink); }
+.graph-panel-summary { margin: 0.15rem 0 0; color: var(--ink-soft); }
+
+/* An unwritten note is said out loud, not dressed up as content. */
+.graph-panel-evidence.is-missing { font-style: italic; color: var(--ink-soft); }
+
+.graph-panel-link {
+  margin-top: 0.25rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.graph-panel-link:hover { text-decoration: underline; }
+
+.chip {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.72rem;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--ink-soft);
+}
+
+.chip--language { background: var(--category-language); }
+.chip--method { background: var(--category-method); }
+.chip--tool { background: var(--category-tool); }
+.chip--domain { background: var(--category-domain); }
+.chip--soft { background: var(--category-soft); }
+.chip--project { background: var(--ink); }
+
+.graph-notice {
+  margin: 0 0 var(--space-2);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border-left: 3px solid var(--category-tool);
+  border-radius: var(--radius);
+}
+
+/* The table fallback: printed, read by a screen reader, or used when javascript is off. */
+.graph-table {
+  width: 100%;
+  margin-top: var(--space-2);
+  font-size: 0.82rem;
+  border-collapse: collapse;
+}
+
+.graph-table th,
+.graph-table td {
+  padding: 0.3rem 0.45rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.graph-table th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 600px) {
+  .skill-graph { height: 70vh; }
+  .graph-stats { margin-left: 0; }
+}
+
+.graph-table-what {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 400;
+}

@@ -1,0 +1,439 @@
+/* Design tokens. Owner: B. Everything visual starts here.
+   Change a value once, here, and the whole site follows. */
+
+:root {
+  --ink: #1c1c1e;
+  --ink-soft: #55555a;
+  --paper: #ffffff;
+  --paper-alt: #f6f6f4;
+  --rule: #e2e2de;
+  --accent: #2f6f6a;
+
+  --category-language: #2f6f6a;
+  --category-method: #7a5ea8;
+  --category-tool: #b06a2c;
+  --category-domain: #3a6ea5;
+  --category-soft: #8a8a8a;
+
+  --step-0: 0.95rem;
+  --step-1: 1.15rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --space-4: 4rem;
+
+  --radius: 6px;
+  --content-width: 46rem;
+}
+
+/* Motion: every animation must respect this. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Placeholder for the components B will add: .timeline, .skill-graph, .artifact-grid,
+   .project-card. Keep them in this file so they stay consistent. */
+
+/* ------------------------------------------------------------------ components
+   Everything visual lives here as a class, so the three of us do not each invent a card.
+   Tokens above; nothing below defines a colour of its own except the category tints. */
+
+/* The site keeps its content in one column, a little wider than a page of paper. */
+.quarto-container { max-width: var(--content-width); }
+
+.navbar { background: var(--paper) !important; border-bottom: 1px solid var(--rule); }
+.navbar .navbar-brand { font-weight: 600; letter-spacing: -0.01em; }
+.navbar .nav-link { color: var(--ink-soft); }
+.navbar .nav-link.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+h1, h2, h3 { letter-spacing: -0.01em; }
+.subtitle { color: var(--ink-soft); font-size: var(--step-0); }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+
+/* --- hero: name, affiliation, links ------------------------------------- */
+.hero { border-bottom: 2px solid var(--ink); padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
+.hero__name { font-size: var(--step-3); line-height: 1.15; margin: 0; }
+.hero__affiliation { color: var(--ink-soft); margin: var(--space-1) 0 0; }
+.hero__links { margin: var(--space-1) 0 0; font-size: var(--step-0); }
+.hero__links a { margin-right: var(--space-2); }
+
+/* --- timeline ---------------------------------------------------------- */
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline__item {
+  display: grid; grid-template-columns: 9.5rem 1fr; gap: var(--space-2);
+  padding: var(--space-2) 0; border-bottom: 1px solid var(--rule);
+}
+.timeline__when { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-size: var(--step-0); }
+.timeline__body { display: block; }
+.timeline__org { display: block; color: var(--ink-soft); }
+.timeline__place { display: block; color: var(--ink-soft); font-size: var(--step-0); }
+.timeline__note { margin: 0.25rem 0 0; color: var(--ink-soft); font-size: var(--step-0); }
+
+.kind {
+  display: inline-block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: 1px;
+}
+.kind--education { background: #e8eafb; color: #3b3b8f; }
+.kind--employment { background: #e3f3e6; color: #235f33; }
+
+/* --- cards and chips --------------------------------------------------- */
+.card-grid {
+  display: grid; gap: var(--space-2); margin-top: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.card {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-2);
+  background: var(--paper); color: inherit; text-decoration: none;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.card__when { color: var(--ink-soft); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.card__title { font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+.card__summary { font-size: var(--step-0); color: var(--ink-soft); }
+.card__meta { margin-top: auto; font-size: 0.8rem; color: var(--ink-soft); }
+
+.chips { margin: 0.25rem 0; }
+.chip {
+  display: inline-block; border-radius: 999px; padding: 0.1rem 0.55rem; margin: 0.15rem 0.2rem 0.15rem 0;
+  font-size: 0.75rem; background: var(--paper-alt); border: 1px solid var(--rule); color: var(--ink-soft);
+}
+.chip--language { border-color: var(--category-language); color: var(--category-language); }
+.chip--method { border-color: var(--category-method); color: var(--category-method); }
+.chip--tool { border-color: var(--category-tool); color: var(--category-tool); }
+.chip--domain { border-color: var(--category-domain); color: var(--category-domain); }
+.chip--soft { border-color: var(--category-soft); color: var(--category-soft); }
+
+/* --- outputs (papers, posters, code) ----------------------------------- */
+.artifact-grid { list-style: none; padding: 0; margin: var(--space-1) 0; }
+.artifact { padding: 0.4rem 0; border-bottom: 1px dashed var(--rule); }
+.artifact__type {
+  display: inline-block; min-width: 3.6rem; font-size: 0.65rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-soft);
+}
+
+/* --- tables ----------------------------------------------------------- */
+.skills-table { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
+.skills-table th { text-align: left; font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--ink-soft); border-bottom: 1px solid var(--rule); padding: 0.4rem 0.5rem; }
+.skills-table td { padding: 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.skills-table td.num { width: 4.5rem; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+
+.muted { color: var(--ink-soft); font-size: var(--step-0); }
+
+/* --- panels (tabs) ---------------------------------------------------- */
+.panel-tabset .nav-tabs { border-bottom: 1px solid var(--rule); margin-bottom: var(--space-2); }
+.panel-tabset .nav-tabs .nav-link { border: 0; color: var(--ink-soft); padding: 0.5rem 0.75rem; }
+.panel-tabset .nav-tabs .nav-link.active {
+  color: var(--accent); border-bottom: 2px solid var(--accent); background: transparent;
+}
+
+/* --- narrow screens and paper ----------------------------------------- */
+@media (max-width: 34rem) {
+  .timeline__item { grid-template-columns: 1fr; gap: 0.25rem; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .navbar, .panel-tabset .nav-tabs { display: none; }
+  .panel-tabset .tab-pane, .panel-tabset .tab-content > .tab-pane { display: block !important; opacity: 1 !important; }
+  .card { break-inside: avoid; border-color: #999; }
+  a { color: inherit; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; color: #555; }
+}
+
+/* ------------------------------------------------------------------ layout
+   A profile card docked on the left, the section beside it: the shape of a printed academic
+   CV, kept on screen. The idea comes from the popular vCard portfolio templates; the academic
+   restraint (flat card, one accent colour, serif headings) is ours. */
+
+.quarto-sidebar {
+  border-right: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+
+#quarto-sidebar {
+  background: var(--paper);
+}
+
+.sidebar-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+}
+
+/* the subtitle line under the name: the appointment and the place */
+.sidebar-header .sidebar-title + * ,
+.quarto-sidebar .sidebar-header p {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.quarto-sidebar .sidebar-menu-container {
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-1);
+}
+
+.sidebar-item-container .sidebar-item-text {
+  font-size: 0.95rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.75rem;
+  border-left: 2px solid transparent;
+  color: var(--ink-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.sidebar-item-container .sidebar-item-text:hover { background: var(--paper-alt); color: var(--ink); }
+.sidebar-item-container .sidebar-item-text.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--paper-alt);
+  font-weight: 600;
+}
+
+/* ORCID and LinkedIn as plain small links at the foot of the card */
+.sidebar-tools-main { margin-top: var(--space-2); padding-top: var(--space-1); border-top: 1px solid var(--rule); }
+.sidebar-tools-main .quarto-navigation-tool { font-size: 0.85rem; color: var(--ink-soft); }
+.sidebar-tools-main .quarto-navigation-tool:hover { color: var(--accent); }
+
+/* --- page headings: serif title, quiet subtitle ----------------------- */
+#title-block-header .title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--step-2);
+  margin-bottom: 0.15rem;
+}
+#title-block-header .subtitle { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: var(--space-2); }
+#title-block-header { border-bottom: 1px solid var(--rule); margin-bottom: var(--space-3); }
+
+/* --- dark mode: same tokens, different values ------------------------- */
+.quarto-dark {
+  --ink: #e8e8ea;
+  --ink-soft: #a6a8ad;
+  --paper: #16171a;
+  --paper-alt: #1e2024;
+  --rule: #2e3136;
+  --accent: #6cc3b8;
+  --category-language: #6cc3b8;
+  --category-method: #b39ddb;
+  --category-tool: #e0a464;
+  --category-domain: #7aa7d9;
+  --category-soft: #9a9a9a;
+}
+.quarto-dark .kind--education { background: #23244a; color: #b8bcf2; }
+.quarto-dark .kind--employment { background: #17331f; color: #9ad9ab; }
+.quarto-dark .card, .quarto-dark .chip { background: var(--paper-alt); }
+
+@media print {
+  .quarto-sidebar, #quarto-sidebar, .sidebar-navigation { display: none !important; }
+}
+
+/* The projects section of the profile card: nested items are quieter and indented, so a long
+   project title does not compete with the page name. */
+.quarto-sidebar ul.sidebar-section.depth2 .sidebar-item-text {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  padding-left: 1.4rem;
+}
+.quarto-sidebar .sidebar-item-section > .sidebar-item-container > .sidebar-item-text {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  padding-left: 0.75rem;
+  border-left: 2px solid transparent;
+}
+
+/* --- portrait in the profile card -------------------------------------
+   Set `logo: assets/img/portrait.jpg` on the sidebar in _quarto.yml and this frames it:
+   a soft square with a hairline border, so a photo with any background still sits quietly
+   next to the name instead of fighting it. */
+.sidebar-logo, .quarto-sidebar .sidebar-logo-container img {
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  filter: saturate(1.05);
+  margin-bottom: var(--space-1);
+}
+.quarto-sidebar .sidebar-logo-container { margin-bottom: var(--space-1); }
+
+/* ---------------------------------------------------------------- timeline --
+   Drawn by timeline.qmd from build/site-data.json. Two views of the same data:
+   a small chart on the left-to-right axis of time (overlapping entries get their
+   own lane, so nothing is hidden), and the full list below it.
+   Colours come from the tokens above; kind and category share them on purpose. */
+
+/* The chart */
+.timeline-chart-wrap {
+  margin: var(--space-3) 0 var(--space-1);
+  overflow-x: auto; /* on a phone the bars scroll sideways instead of squashing */
+}
+
+.timeline-chart {
+  min-width: 32rem;
+}
+
+.timeline-lane {
+  position: relative;
+  height: 2.2rem;
+}
+
+.timeline-bar {
+  position: absolute;
+  top: 0.25rem;
+  height: 1.7rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-size: 0.75rem;
+  line-height: 1.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timeline-bar--education {
+  background: var(--category-domain);
+}
+
+.timeline-bar--employment {
+  background: var(--accent);
+}
+
+.timeline-legend {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.timeline-legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.timeline-legend-item--education::before {
+  background: var(--category-domain);
+}
+
+.timeline-legend-item--employment::before {
+  background: var(--accent);
+}
+
+/* The list */
+.timeline {
+  margin: var(--space-3) 0 0;
+  padding: 0 0 0 var(--space-2);
+  list-style: none;
+  border-left: 2px solid var(--rule);
+}
+
+.timeline > li {
+  position: relative;
+  padding-bottom: var(--space-3);
+}
+
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: calc(-1 * var(--space-2) - 0.32rem);
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-2);
+}
+
+.timeline-dates {
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+  font-variant-numeric: tabular-nums; /* dates line up */
+  margin: 0;
+}
+
+.timeline-body p {
+  margin: 0;
+}
+
+.timeline-kind {
+  display: inline-block;
+  margin-bottom: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline-role {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.timeline-org {
+  color: var(--ink-soft);
+}
+
+.timeline-place,
+.timeline-note {
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+}
+
+.timeline-note {
+  margin-top: 0.35rem;
+  color: var(--ink);
+}
+
+@media (max-width: 34rem) {
+  .timeline-entry {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* On paper the chart keeps its colours, and no entry is split across pages. */
+@media print {
+  .timeline-bar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .timeline > li {
+    break-inside: avoid;
+  }
+
+  .timeline {
+    margin-top: var(--space-2);
+  }
+}

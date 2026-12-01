@@ -1,0 +1,23 @@
+---
+title: "TODO your name"
+subtitle: "TODO your affiliation"
+title-block-style: none
+format:
+  html:
+    page-layout: full
+---
+
+**TODO** one paragraph about who you are and what you work on.
+
+## Selected projects
+
+{{< include _generated/front-projects.qmd >}}
+
+## Recent positions
+
+{{< include _generated/front-timeline.qmd >}}
+
+::: {.callout-note appearance="simple"}
+Full [timeline](timeline.qmd), [projects](projects/index.qmd) and [skills](skills.qmd) have their
+own pages in the panel on the left.
+:::

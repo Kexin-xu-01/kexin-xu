@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "person": {
+    "name": "A. Example Person",
+    "affiliation": "Department of Something, University of Somewhere",
+    "email": "example@example.org",
+    "links": {
+      "orcid": "https://orcid.org/0000-0002-1234-5678",
+      "github": "https://github.com/example",
+      "scholar": "https://scholar.google.com/citations?user=example",
+      "linkedin": "https://www.linkedin.com/in/example",
+      "website": "https://example.org"
+    }
+  },
+  "timeline": [
+    { "kind": "education", "role": "PhD in Ecology", "org": "University of Somewhere",
+      "start": "2021-09", "end": null, "place": "Somewhere", "url": null,
+      "note": "Thesis on coastal habitat mapping" },
+    { "kind": "employment", "role": "Research Assistant", "org": "Institute of Coastal Studies",
+      "start": "2020-03", "end": "2021-08", "place": "Somewhere", "url": null, "note": null },
+    { "kind": "education", "role": "MSc in Biology", "org": "Another University",
+      "start": "2018-09", "end": "2020-02", "place": "Elsewhere", "url": null, "note": null },
+    { "kind": "employment", "role": "Teaching Assistant", "org": "Another University",
+      "start": "2019-02", "end": "2019-12", "place": "Elsewhere", "url": null, "note": null },
+    { "kind": "education", "role": "BSc in Biology", "org": "Third University",
+      "start": "2015-09", "end": "2018-07", "place": "Thirdtown", "url": null, "note": null }
+  ],
+  "skills": [
+    { "id": "python", "label": "Python", "category": "language" },
+    { "id": "r", "label": "R", "category": "language" },
+    { "id": "sql", "label": "SQL", "category": "language" },
+    { "id": "statistics", "label": "Statistics", "category": "method" },
+    { "id": "bayesian-inference", "label": "Bayesian inference", "category": "method" },
+    { "id": "machine-learning", "label": "Machine learning", "category": "method" },
+    { "id": "remote-sensing", "label": "Remote sensing", "category": "domain" },
+    { "id": "gis", "label": "GIS", "category": "tool" },
+    { "id": "phylogenetics", "label": "Phylogenetics", "category": "domain" },
+    { "id": "fieldwork", "label": "Fieldwork", "category": "domain" },
+    { "id": "git", "label": "Git", "category": "tool" },
+    { "id": "data-visualisation", "label": "Data visualisation", "category": "tool" },
+    { "id": "science-communication", "label": "Science communication", "category": "soft" }
+  ],
+  "projects": [
+    {
+      "id": "seagrass-mapping",
+      "title": "Seagrass meadows from satellite imagery",
+      "summary": "Mapping coastal seagrass extent from Sentinel-2 time series with a small labelled set.",
+      "start": "2021-10",
+      "end": "2023-06",
+      "skills": ["python", "remote-sensing", "machine-learning", "gis", "data-visualisation"],
+      "page": "projects/seagrass-mapping.html",
+      "artifacts": [
+        { "type": "doi", "value": "10.5281/zenodo.0000001", "title": "Paper", "url": "https://doi.org/10.5281/zenodo.0000001", "thumb": null },
+        { "type": "code", "value": "example/seagrass", "title": "Code", "url": "https://github.com/example/seagrass", "thumb": null }
+      ]
+    },
+    {
+      "id": "reef-phylogeny",
+      "title": "Phylogeny of a reef genus",
+      "summary": "Reconstructing relationships among 42 samples from two marker genes.",
+      "start": "2019-03",
+      "end": "2020-02",
+      "skills": ["r", "phylogenetics", "statistics", "bayesian-inference"],
+      "page": "projects/reef-phylogeny.html",
+      "artifacts": [
+        { "type": "poster", "value": "reef-poster-2020.pdf", "title": "Conference poster", "url": null, "thumb": "assets/img/reef-poster-thumb.png" }
+      ]
+    },
+    {
+      "id": "open-coastal-dataset",
+      "title": "An open coastal survey dataset",
+      "summary": "Cleaning and publishing five years of survey records with documentation and a DOI.",
+      "start": "2022-01",
+      "end": null,
+      "skills": ["python", "sql", "git", "science-communication", "fieldwork"],
+      "page": "projects/open-coastal-dataset.html",
+      "artifacts": [
+        { "type": "dataset", "value": "10.5281/zenodo.0000002", "title": "Dataset", "url": "https://doi.org/10.5281/zenodo.0000002", "thumb": null },
+        { "type": "slides", "value": "dataset-talk-2023.pdf", "title": "Talk slides", "url": null, "thumb": null }
+      ]
+    }
+  ],
+  "edges": [
+    { "skill": "python", "project": "seagrass-mapping", "weight": 1 },
+    { "skill": "remote-sensing", "project": "seagrass-mapping", "weight": 1 },
+    { "skill": "machine-learning", "project": "seagrass-mapping", "weight": 1 },
+    { "skill": "gis", "project": "seagrass-mapping", "weight": 1 },
+    { "skill": "data-visualisation", "project": "seagrass-mapping", "weight": 1 },
+    { "skill": "r", "project": "reef-phylogeny", "weight": 1 },
+    { "skill": "phylogenetics", "project": "reef-phylogeny", "weight": 1 },
+    { "skill": "statistics", "project": "reef-phylogeny", "weight": 1 },
+    { "skill": "bayesian-inference", "project": "reef-phylogeny", "weight": 1 },
+    { "skill": "python", "project": "open-coastal-dataset", "weight": 1 },
+    { "skill": "sql", "project": "open-coastal-dataset", "weight": 1 },
+    { "skill": "git", "project": "open-coastal-dataset", "weight": 1 },
+    { "skill": "science-communication", "project": "open-coastal-dataset", "weight": 1 },
+    { "skill": "fieldwork", "project": "open-coastal-dataset", "weight": 1 }
+  ]
+}
