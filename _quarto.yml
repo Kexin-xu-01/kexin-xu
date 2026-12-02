@@ -33,6 +33,8 @@ website:
   sidebar:
     - id: profile
       title: "Kexin Xu"
+      logo: assets/img/portrait.jpg
+      logo-alt: "Photo of Kexin Xu"
       subtitle: "DPhil, University of Oxford"
       style: docked
       collapse-level: 1
@@ -45,6 +47,8 @@ website:
           text: Projects
         - href: publications.qmd
           text: Publications
+        - href: awards.qmd
+          text: Awards
         - href: skills.qmd
           text: Skills
       tools:

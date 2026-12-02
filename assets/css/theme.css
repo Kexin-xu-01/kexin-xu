@@ -263,8 +263,8 @@ a { color: var(--accent); text-underline-offset: 2px; }
    a soft square with a hairline border, so a photo with any background still sits quietly
    next to the name instead of fighting it. */
 .sidebar-logo, .quarto-sidebar .sidebar-logo-container img {
-  width: 7rem;
-  height: 7rem;
+  width: 9rem;
+  height: 9rem;
   object-fit: cover;
   object-position: center 20%;
   border-radius: var(--radius);
@@ -288,3 +288,10 @@ a { color: var(--accent); text-underline-offset: 2px; }
   .awards li { flex-direction: column; gap: 0.1rem; }
   .award__year { flex: none; }
 }
+
+/* The sidebar (and its photo) folds away on small screens; show the photo on the home page there. */
+.home-photo {
+  display: none; width: 7rem; height: 7rem; object-fit: cover; object-position: center 20%;
+  border-radius: var(--radius); border: 1px solid var(--rule); margin-bottom: var(--space-2);
+}
+@media (max-width: 991.98px) { .home-photo { display: block; } }

@@ -7,12 +7,10 @@ format:
     page-layout: full
 ---
 
+<img class="home-photo" src="assets/img/portrait.jpg" alt="Photo of Kexin Xu">
+
 I am a DPhil student in Computational Biology at the University of Oxford, supported by the Clarendon Scholarship. My DPhil uses deep learning to predict spatial transcriptomics from gut histology.
 
 Outside the DPhil I work on AI agents. I am a Founding AI Researcher at [nolabs.ai](https://nolabs.ai), where I post-train security-aware agents, and I spent summer 2026 as an AI Scientist at AstraZeneca, building a self-improving biomedical AI co-scientist. Before Oxford I did a BSc in Medical Biosciences at Imperial College London, graduating with First Class Honours.
 
 [Email](mailto:kexin.xu@bnc.ox.ac.uk) · [GitHub](https://github.com/Kexin-xu-01) · [LinkedIn](https://www.linkedin.com/in/kexinxuoxford/)
-
-## Awards
-
-{{< include _generated/awards.qmd >}}

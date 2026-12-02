@@ -1,0 +1,6 @@
+---
+title: "Awards"
+subtitle: "Scholarships, prizes and competitions"
+---
+
+{{< include _generated/awards.qmd >}}
