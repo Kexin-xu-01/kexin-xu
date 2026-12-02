@@ -204,29 +204,26 @@
        visitor who does not know what "distributed lag non-linear models" are should be able to
        read the whole tooltip in a couple of seconds, so it stays short by construction: the CSS
        clamps each line, and the model never sends more than four of them. */
+    /* Skills get no box on hover, only the highlight of their projects. A project shows its
+       dates and description; clicking it opens the project page. */
     function showTooltipFor(node) {
       var info = model.hover(node.id());
       if (!info) return false;
       tooltip.textContent = "";
-      tooltip.appendChild(el("div", { class: "graph-tooltip-head" }, [
-        el("strong", { text: info.title }),
-        el("span", { class: "graph-tooltip-tag", text: info.tag })
-      ]));
+      if (info.kind !== "project") {
+        tooltip.hidden = true;
+        return true;
+      }
+      tooltip.appendChild(el("p", { class: "graph-tooltip-date", text: info.tag }));
       if (info.what) {
-        tooltip.appendChild(el("p", { class: "graph-tooltip-what", text: info.what }));
+        tooltip.appendChild(el("p", { class: "graph-tooltip-desc", text: info.what }));
       }
-      if (info.where) {
-        tooltip.appendChild(el("p", { class: "graph-tooltip-where", text: info.where }));
-      }
-      if (info.usage) {
-        tooltip.appendChild(el("p", { class: "graph-tooltip-usage", text: info.usage }));
-      } else if (info.missing) {
-        tooltip.appendChild(el("p", { class: "graph-tooltip-usage is-missing",
-          text: "How it was used here is not written down yet." }));
-      }
-      tooltip.appendChild(el("p", { class: "graph-tooltip-foot", text: info.foot }));
       tooltip.hidden = false;
       return true;
+    }
+
+    function projectPage(nodeId) {
+      return "projects/" + String(nodeId).replace(/^project:/, "") + ".html";
     }
 
     function highlight(node) {
@@ -252,7 +249,7 @@
         hovered = node.id();
         if (!showTooltipFor(node)) { clearHover(); return; }
         highlight(node);
-      } else if (tooltip.hidden) {
+      } else if (tooltip.hidden && node.data("kind") === "project") {
         /* something hid it (a re-render, a stray mouseout): put it back */
         if (showTooltipFor(node)) highlight(node);
       }
@@ -350,8 +347,14 @@
       /* Forget the hover state, so the next mousemove rebuilds it: the click re-rendering the
          node must not be able to leave a stale tooltip or a half-dimmed graph behind. */
       clearHover();
+      if (evt.target.data("kind") === "project") {
+        window.location.href = projectPage(evt.target.id());
+        return;
+      }
       select(evt.target.id());
     });
+    cy.on("mouseover", "node[kind = 'project']", function () { container.style.cursor = "pointer"; });
+    cy.on("mouseout", "node[kind = 'project']", function () { container.style.cursor = ""; });
     cy.on("tap", function (evt) {
       if (evt.target === cy) { clearPanel(); clearHover(); cy.elements().unselect(); }
     });

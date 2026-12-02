@@ -283,3 +283,6 @@
 }
 
 .graph-panel:empty { display: none; }
+
+.graph-tooltip-date { margin: 0; font-size: 0.72rem; color: var(--ink-soft); }
+.graph-tooltip-desc { margin: 0.25rem 0 0; font-size: 0.85rem; line-height: 1.4; }
