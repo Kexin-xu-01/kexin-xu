@@ -97,7 +97,7 @@
         id: node.id,
         label: node.label,
         category: node.category,
-        what: (node.what || "").trim(),
+        what: "",  /* no definitions: the skill name is enough */
         count: items.length,
         projects: items,
         withoutEvidence: items.filter(function (item) { return !item.evidence; }).length
@@ -177,11 +177,10 @@
           title: node.label,
           tag: node.category,
           what: detail.what,
-          where: example ? shorten(example.short || example.title, 34) : "",
+          where: example ? shorten(example.short || example.title, 60) : "",
           usage: example ? (example.evidence || "") : "",
           missing: !!(example && !example.evidence),
-          foot: detail.count + (detail.count === 1 ? " project" : " projects") +
-                " \u00b7 click for the full list"
+          foot: detail.count + (detail.count === 1 ? " project" : " projects")
         };
       }
 
@@ -198,8 +197,7 @@
         where: named.length ? "skills here: " + named.join(", ") + (rest > 0 ? " and " + rest + " more" : "") : "",
         usage: "",
         missing: false,
-        foot: skills.length + (skills.length === 1 ? " skill" : " skills") +
-              (node.artifacts ? " \u00b7 " + node.artifacts + " outputs" : "") + " \u00b7 click for the list"
+        foot: skills.length + (skills.length === 1 ? " skill" : " skills")
       };
     }
 
