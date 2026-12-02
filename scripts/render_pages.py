@@ -67,6 +67,8 @@ def yq(value: object) -> str:
 # ---------------------------------------------------------------- pieces of markup
 
 def chip_row(skill_ids: list[str], labels: dict[str, str], cats: dict[str, str]) -> str:
+    # Under a project, show what the work was about, not the coding tools and languages.
+    skill_ids = [s for s in skill_ids if cats[s] not in ("language", "tool")]
     if not skill_ids:
         return ""
     chips = "".join(
@@ -94,14 +96,6 @@ def timeline_items(entries: list[dict]) -> str:
 
 
 def project_card(project: dict, labels, cats, href_prefix: str = "") -> str:
-    outputs = len(project["artifacts"])
-    if outputs:
-        meta = f"{word(outputs).capitalize()} output{'s' if outputs != 1 else ''}"
-    elif not project.get("end"):
-        meta = "Ongoing"
-    else:
-        meta = ""
-    meta_html = f'<span class="card__meta">{esc(meta)}</span>' if meta else ""
     where = f" · {project['org']}" if project.get("org") else ""
     return (
         f'<a class="card" href="{esc(href_prefix + project["id"])}.html">'
@@ -109,7 +103,6 @@ def project_card(project: dict, labels, cats, href_prefix: str = "") -> str:
         f'<span class="card__title">{esc(project["title"])}</span>'
         f'<span class="card__summary">{esc(project["summary"])}</span>'
         f"{chip_row(project['skills'], labels, cats)}"
-        f"{meta_html}"
         f"</a>"
     )
 
@@ -204,7 +197,7 @@ def periods(projects: list[dict]) -> list[tuple[str, str, str]]:
     for index, group in enumerate(groups):
         newest, oldest = group[0], group[-1]
         if index == 0:
-            label = f"Since {newest}"
+            label = f"Since {oldest}"
         else:
             label = newest if newest == oldest else f"{oldest}–{newest}"
         out.append((f"period-{index}", label, oldest if index + 1 < len(groups) else "0000"))
