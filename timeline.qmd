@@ -1,6 +1,5 @@
 ---
 title: "Timeline"
-subtitle: "Education and employment, newest first"
 format:
   html:
     page-layout: full
@@ -57,7 +56,7 @@ def length(months):
 
 for e in entries:
     e["_start"] = month_index(e["start"])
-    e["_end"] = month_index(e["end"]) + 1          # exclusive: the bar covers the end month
+    e["_end"] = max(month_index(e["end"]), e["_start"] + 1)   # Jun-Sep counts as 3 months
     e["_months"] = e["_end"] - e["_start"]
     e["_side"] = "left" if e["kind"] == "education" else "right"
 

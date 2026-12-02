@@ -1,6 +1,5 @@
 ---
 title: "Skills"
-subtitle: "Which skills, which projects, and how each was used"
 format:
   html:
     page-layout: full

@@ -5,8 +5,8 @@
   end: null
   place: null
   url: null
-  note: Post-training a security-aware agent with SFT and RL on synthetic data; contributor to the open-source
-    projects nono and deepfabric.
+  note: Post-training a security-aware agent with SFT and RL on synthetic data, and contributing to the
+    open-source projects nono and deepfabric.
 - kind: employment
   role: AI Scientist
   org: AstraZeneca
@@ -14,7 +14,7 @@
   end: 2026-09
   place: null
   url: null
-  note: Developed a self-improving biomedical AI co-scientist, and an interpretable multi-modal pipeline
+  note: Developed a self-improving biomedical AI co-scientist and an interpretable multi-modal pipeline
     for IBD diagnosis.
 - kind: employment
   role: AI Researcher
@@ -23,7 +23,7 @@
   end: 2024-07
   place: null
   url: null
-  note: Predicting psoriasis progression from skin photos using contrastive learning; delivered an end-to-end
+  note: Predicted psoriasis progression from skin photos with contrastive learning, and delivered an end-to-end
     pipeline with a graphical interface for an investor demo.
 - kind: education
   role: DPhil in Medical Sciences - Computational Biology
@@ -32,7 +32,7 @@
   end: 2027-07
   place: Oxford
   url: null
-  note: 'Primary project: using deep learning to predict spatial transcriptomics from gut histology.'
+  note: Using deep learning to predict spatial transcriptomics from gut histology.
 - kind: employment
   role: AI Research Associate
   org: Equitech Futures
@@ -40,7 +40,7 @@
   end: 2023-06
   place: null
   url: null
-  note: Predicting breast cancer stages from histology; led an international team of four; 4th place in
+  note: Led an international team of four to predict breast cancer stage from histology, placing 4th in
     the global Nightingale Breast Cancer Data Challenge.
 - kind: education
   role: BSc in Medical Biosciences
@@ -49,4 +49,5 @@
   end: 2023-06
   place: London
   url: null
-  note: First Class Honours (76.4%); two Academic Excellence Prizes and three Best Module Prizes.
+  note: Graduated with First Class Honours (76.4%), two Academic Excellence Prizes and three Best Module
+    Prizes.

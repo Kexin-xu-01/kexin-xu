@@ -279,7 +279,6 @@ def main() -> int:
         ROOT / "projects" / "index.qmd",
         f"""---
 title: "Projects"
-subtitle: "Research and industry projects, newest first"
 format:
   html:
     page-layout: full

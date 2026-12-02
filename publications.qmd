@@ -1,6 +1,5 @@
 ---
 title: "Publications"
-subtitle: "Papers, reviews and manuscripts in progress"
 ---
 
 {{< include _generated/publications.qmd >}}
