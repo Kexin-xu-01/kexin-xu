@@ -13,9 +13,11 @@ format:
 <img class="home-photo" src="assets/img/portrait.jpg" alt="Photo of Kexin Xu">
 
 ::: {.home-text}
-I am a DPhil student in Computational Biology at the University of Oxford, supported by the Clarendon Scholarship. My DPhil uses deep learning to predict spatial transcriptomics from gut histology.
+I am a biologist who taught myself machine learning and deep learning. I am interested in using AI to interrogate biological data and derive insights that aid diagnosis and prognosis. I have developed and used AI workflows for natural language processing, multi-omics analysis, epidemiology and medical imaging (X-ray and histology images).
 
-Outside the DPhil I work on AI agents. I am a Founding AI Researcher at [nolabs.ai](https://nolabs.ai), where I post-train security-aware agents, and I spent summer 2026 as an AI Scientist at AstraZeneca, building a self-improving biomedical AI co-scientist. Before Oxford I did a BSc in Medical Biosciences at Imperial College London, graduating with First Class Honours.
+In my DPhil at the University of Oxford, supported by the Clarendon Scholarship, I am developing a deep learning workflow that predicts spatial transcriptomics from readily available histology images, bypassing an expensive and time-consuming experimental protocol. I am interested in using AI to bridge multi-omics and medical imaging to improve clinical workflows.
+
+I am also an AI Researcher at [nolabs.ai](https://nolabs.ai), where I post-train security-aware agents, and I spent summer 2026 as an AI Scientist at AstraZeneca, building a self-improving biomedical AI co-scientist. Before Oxford I did a BSc in Medical Biosciences at Imperial College London.
 
 [Email](mailto:kexin.xu@bnc.ox.ac.uk) · [Google Scholar](https://scholar.google.com/citations?user=_iw7rx8AAAAJ&hl=en) · [GitHub](https://github.com/Kexin-xu-01) · [LinkedIn](https://www.linkedin.com/in/kexinxuoxford/)
 :::

@@ -1,6 +1,6 @@
 # Post-training a security-aware agent with synthetic data
 
-As Founding AI Researcher at nolabs.ai I work on agents that know when not to act.
+As an AI Researcher at nolabs.ai I work on agents that know when not to act.
 
 I post-trained Qwen3-14B with supervised fine-tuning and reinforcement learning (GRPO/DAPO with LoRA). The model reached 5x its original accuracy on an AI security benchmark and surpassed Claude Sonnet 5. The blog post on this work was used in a demo to investors.
 
