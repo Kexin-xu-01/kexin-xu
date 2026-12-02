@@ -16,10 +16,5 @@ evidence:
     and pathway analysis.
   python: Used for the Visium analysis.
   r: Used for the Visium analysis.
-artifacts:
-- type: doi
-  value: 10.1038/s41586-025-09744-y
-  title: Spatial fibroblast niches define Crohn's fistulae (Nature, 2025)
-  url: https://www.nature.com/articles/s41586-025-09744-y
-  thumb: null
+artifacts: []
 page: null
