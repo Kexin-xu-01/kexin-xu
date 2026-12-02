@@ -1,11 +1,11 @@
 - id: python
   label: Python
   what: A general-purpose programming language widely used for data work and modelling.
-  category: language
+  category: tool
 - id: r
   label: R
   what: A programming language and environment built for statistical analysis and graphics.
-  category: language
+  category: tool
 - id: pytorch
   label: PyTorch
   what: An open-source framework for building and training deep neural networks.
@@ -109,7 +109,7 @@
 - id: matlab
   label: MATLAB
   what: A numerical computing language and environment used in science and engineering.
-  category: language
+  category: tool
 - id: epidemiology
   label: Epidemiology
   what: The study of how health and disease are distributed across populations.

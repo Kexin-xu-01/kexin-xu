@@ -26,7 +26,7 @@ def shown(path: Path) -> str:
 DATE = re.compile(r"^\d{4}(-\d{2})?$")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 KINDS = {"education", "employment"}
-CATEGORIES = {"language", "technique", "tool"}
+CATEGORIES = {"technique", "tool"}
 ARTIFACT_TYPES = {"doi", "pdf", "poster", "slides", "code", "dataset", "video", "other"}
 
 

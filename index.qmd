@@ -30,7 +30,6 @@ I am also an AI Researcher at [nolabs.ai](https://nolabs.ai), where I post-train
   <input id="graph-search" type="search" placeholder="Find a skill…" aria-label="Find a skill">
   <button class="graph-filter" data-graph-filter="all" aria-pressed="true">All</button>
   <button class="graph-filter" data-graph-filter="technique" aria-pressed="false">Technique</button>
-  <button class="graph-filter" data-graph-filter="language" aria-pressed="false">Language</button>
   <button class="graph-filter" data-graph-filter="tool" aria-pressed="false">Tool</button>
 </div>
 

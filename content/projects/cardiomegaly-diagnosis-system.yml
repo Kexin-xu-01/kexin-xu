@@ -10,10 +10,12 @@ skills:
 - nlp
 - multi-modal-learning
 - pytorch
+- python
 evidence:
   nlp: Applied named entity recognition to radiology reports to generate disease labels.
   multi-modal-learning: Combined X-ray images with text from radiology reports.
   pytorch: Used to build the models.
+  python: Used to build the models.
 artifacts:
 - type: doi
   value: 10.1371/journal.pdig.0000835

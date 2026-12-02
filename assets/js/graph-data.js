@@ -17,7 +17,7 @@
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var CATEGORY_ORDER = ["technique", "language", "tool"];
+  var CATEGORY_ORDER = ["technique", "tool"];
 
   function fmtDate(value) {
     if (value === null || value === undefined || value === "") return "";

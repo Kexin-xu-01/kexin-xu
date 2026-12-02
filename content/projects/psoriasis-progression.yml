@@ -10,9 +10,11 @@ skills:
 - computer-vision
 - pytorch
 - tensorflow
+- python
 evidence:
   computer-vision: The model input is skin photos.
   pytorch: Used to build the models.
   tensorflow: Used to build the models.
+  python: Used to build the models.
 artifacts: []
 page: null

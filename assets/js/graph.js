@@ -16,7 +16,7 @@
   "use strict";
 
   var DATA_URL = "assets/graph/graph.json";
-  var CATEGORY_ORDER = ["technique", "language", "tool"];
+  var CATEGORY_ORDER = ["technique", "tool"];
 
   function el(tag, attrs, children) {
     var node = document.createElement(tag);

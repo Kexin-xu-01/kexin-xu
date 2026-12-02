@@ -16,6 +16,8 @@ skills:
 - git
 - linux-shell
 - hpc
+- python
+- r
 evidence:
   spatial-transcriptomics: Spatial transcriptomics from 10x Xenium and Visium is the prediction target.
   digital-pathology: Whole-slide H&E images of gut tissue are the model input.
@@ -25,6 +27,8 @@ evidence:
   git: The pipeline is released as the GutDecoder repository.
   linux-shell: Used to run the pipeline.
   hpc: Used to run the foundation models at scale.
+  python: Used to build the models.
+  r: Used in the analysis.
 artifacts:
 - type: code
   value: Kexin-xu-01/GutDecoder

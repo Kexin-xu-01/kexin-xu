@@ -214,7 +214,6 @@ def period_of(project: dict, periods_: list[tuple[str, str, str]]) -> str:
             return key
     return periods_[-1][0]
 CATEGORIES = [
-    ("language", "Languages"),
     ("tool", "Tools"),
     ("technique", "Techniques"),
     ("soft", "Working with people"),

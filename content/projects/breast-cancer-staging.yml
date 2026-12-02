@@ -10,10 +10,12 @@ skills:
 - digital-pathology
 - pytorch
 - tensorflow
+- python
 evidence:
   digital-pathology: Breast cancer histology slides were the input.
   pytorch: Used to build the models.
   tensorflow: Used to build the models.
+  python: Used to build the models.
 artifacts:
 - type: poster
   value: poster
