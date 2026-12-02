@@ -1,6 +1,6 @@
 id: protein-binding-partners
-title: Protein binding redesign
-short: Protein binding
+title: Protein mutation
+short: Protein mutation
 org: Imperial College London
 summary: Finding ligand-binding residues, mutating them and predicting the mutant structures to change
   what a protein binds.
