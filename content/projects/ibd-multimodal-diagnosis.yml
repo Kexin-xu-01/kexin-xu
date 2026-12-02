@@ -1,0 +1,22 @@
+id: ibd-multimodal-diagnosis
+title: Interpretable multi-modal IBD diagnosis
+short: Multi-modal IBD
+org: AstraZeneca
+summary: Classifying inflammatory bowel disease from histology, RNA-seq, proteomics and clinical data,
+  with interpretable histology features from vision-language models.
+start: 2026-06
+end: 2026-09
+skills:
+- multi-modal-learning
+- vision-language-models
+- digital-pathology
+- multi-omics
+- interpretability
+evidence:
+  multi-modal-learning: Combined histology, RNA-seq, proteomics and clinical data to classify IBD.
+  vision-language-models: Generated interpretable histological features with attention maps.
+  digital-pathology: Whole-slide histology images were one of the input modalities.
+  multi-omics: RNA-seq and proteomics were combined with imaging and clinical data.
+  interpretability: Concept-level histology features make the classifier's decisions readable.
+artifacts: []
+page: null

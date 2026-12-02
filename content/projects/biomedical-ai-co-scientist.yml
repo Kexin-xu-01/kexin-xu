@@ -1,0 +1,35 @@
+id: biomedical-ai-co-scientist
+title: A self-improving biomedical AI co-scientist
+short: AI co-scientist
+org: AstraZeneca
+summary: Evaluating and improving an AI agent that does bioinformatics work, and applying it to multi-omics
+  drug target discovery.
+start: 2026-06
+end: 2026-09
+featured: true
+skills:
+- agentic-ai
+- agent-evaluation
+- prompt-engineering
+- kubernetes
+- multi-omics
+- presenting
+evidence:
+  agentic-ai: Developed a self-improving biomedical co-scientist agent.
+  agent-evaluation: Designed tiered bioinformatics tasks and rubrics, and found agent failure modes.
+  prompt-engineering: Designed tasks and prompts for the agent's skill discovery.
+  kubernetes: Part of the infrastructure for running the agent.
+  multi-omics: Applied the agent in a multi-omics drug target discovery pipeline across study cohorts.
+  presenting: Invited 30-minute talk and panel at the SMARTbiomed Agentic AI Symposium, Denmark.
+artifacts:
+- type: other
+  value: openreview 26zpjxoS3R
+  title: Rubrics learn from negatives (ICLR 2027, under revision)
+  url: https://openreview.net/forum?id=26zpjxoS3R
+  thumb: null
+- type: other
+  value: openreview CGTftOZFpV
+  title: Learning what vs. learning how (ICLR 2027, under revision)
+  url: https://openreview.net/forum?id=CGTftOZFpV
+  thumb: null
+page: null

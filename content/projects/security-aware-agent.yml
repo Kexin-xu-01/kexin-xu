@@ -1,0 +1,41 @@
+id: security-aware-agent
+title: Post-training a security-aware agent with synthetic data
+short: Security-aware agent
+org: nolabs.ai
+summary: Post-trained Qwen3-14B with SFT and RL on synthetic tool-calling data, reaching 5x accuracy and
+  surpassing Claude Sonnet 5 on an AI security benchmark.
+start: 2026-02
+end: null
+featured: true
+skills:
+- llm-post-training
+- synthetic-data
+- llm-security
+- agentic-ai
+evidence:
+  llm-post-training: SFT and RL with GRPO/DAPO and LoRA on Qwen3-14B.
+  synthetic-data: Generated synthetic tool-calling datasets for training.
+  llm-security: The agent was trained to refuse unsafe actions, measured on an AI security benchmark.
+  agentic-ai: Built use cases on a GitHub bot and autoresearch to demo the nono sandbox.
+artifacts:
+- type: other
+  value: nolabs blog
+  title: 'Blog: training an agent to say no'
+  url: https://nolabs.ai/blog/training-an-agent-to-say-no
+  thumb: null
+- type: code
+  value: nolabs-ai/deepfabric
+  title: deepfabric
+  url: https://github.com/nolabs-ai/deepfabric
+  thumb: null
+- type: code
+  value: always-further/gitbot-nono
+  title: GitHub bot use case
+  url: https://github.com/always-further/gitbot-nono
+  thumb: null
+- type: code
+  value: Kexin-xu-01/autoresearch-nono
+  title: autoresearch use case
+  url: https://github.com/Kexin-xu-01/autoresearch-nono
+  thumb: null
+page: null

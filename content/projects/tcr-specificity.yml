@@ -1,0 +1,22 @@
+id: tcr-specificity
+title: Predicting disease specificities of T-cell receptors
+short: TCR specificity
+org: University of Oxford
+summary: A multi-modal pipeline combining protein language models and structure prediction to predict
+  which disease a T-cell receptor recognises.
+start: 2025-09
+end: 2025-09
+skills:
+- protein-language-models
+- protein-structure-prediction
+- pytorch
+- scikit-learn
+- google-cloud
+evidence:
+  protein-language-models: Embedded T-cell receptor sequences with protein language models.
+  protein-structure-prediction: Added predicted structures alongside sequence and biophysics features.
+  pytorch: Used to build the models.
+  scikit-learn: Used to build the models.
+  google-cloud: Used Google Cloud (BigQuery) for the data.
+artifacts: []
+page: null

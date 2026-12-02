@@ -1,0 +1,20 @@
+id: psoriasis-progression
+title: Predicting psoriasis progression from skin photos
+short: Psoriasis progression
+org: INIA Biosciences
+summary: Contrastive learning with Siamese networks to predict how psoriasis progresses from photos of
+  the skin.
+start: 2023-12
+end: 2024-07
+skills:
+- contrastive-learning
+- computer-vision
+- pytorch
+- tensorflow
+evidence:
+  contrastive-learning: Siamese networks compare photos of the same lesion over time.
+  computer-vision: The model input is skin photos.
+  pytorch: Used to build the models.
+  tensorflow: Used to build the models.
+artifacts: []
+page: null
