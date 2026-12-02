@@ -13,18 +13,6 @@ Outside the DPhil I work on AI agents. I am a Founding AI Researcher at [nolabs.
 
 [Email](mailto:kexin.xu@bnc.ox.ac.uk) · [GitHub](https://github.com/Kexin-xu-01) · [LinkedIn](https://www.linkedin.com/in/kexinxuoxford/)
 
-## Selected projects
-
-{{< include _generated/front-projects.qmd >}}
-
-[All projects →](projects/index.qmd)
-
-## Recent positions
-
-{{< include _generated/front-timeline.qmd >}}
-
-[Full timeline →](timeline.qmd)
-
 ## Awards
 
 {{< include _generated/awards.qmd >}}
