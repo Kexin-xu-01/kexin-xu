@@ -305,3 +305,9 @@ a { color: var(--accent); text-underline-offset: 2px; }
 /* Quarto writes a second, empty title header on the home page; hide it. */
 header#title-block-header:not(.quarto-title-block) { display: none; }
 .home-intro > p { margin: 0; }
+
+/* Section headings use the same serif as the page title. */
+h2, h3, .h2, .h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+main h2, main .h2 { font-size: 1.45rem; }
+main h3, main .h3 { font-size: 1.2rem; }
+#title-block-header .title { font-size: 2.1rem; }
