@@ -1,13 +1,14 @@
 id: spatial-transcriptomics-from-histology
-title: Using deep learning to predict spatial transcriptomics from gut histology
+title: Predicting spatial transcriptomics from gut histology
 short: ST from histology
-summary: Predicts spatial transcriptomics from gut histology images with deep learning. The
-  work adapted an end-to-end workflow of preprocessing, image alignment and tissue segmentation,
-  and reached state-of-the-art biomarker prediction performance using 27 histology foundation
-  models.
-start: null
+org: University of Oxford
+summary: Deep learning that predicts spatial gene expression from routine H&E images of gut tissue, benchmarked
+  across 27 histology foundation models.
+start: 2023-10
 end: null
+featured: true
 skills:
+- spatial-transcriptomics
 - digital-pathology
 - computer-vision
 - pytorch
@@ -15,10 +16,26 @@ skills:
 - git
 - linux-shell
 - hpc
+- presenting
 evidence:
-  digital-pathology: Primary DPhil project predicting spatial transcriptomics from gut histology,
-    presented at AstraZeneca Digital Pathology Journal Club and at ECDP and ISBC.
-  computer-vision: Adapted an end-to-end workflow covering preprocessing, image alignment
-    and tissue segmentation.
-artifacts: []
+  spatial-transcriptomics: Spatial transcriptomics from 10x Xenium and Visium is the prediction target.
+  digital-pathology: Whole-slide H&E images of gut tissue are the model input.
+  computer-vision: Adapted an end-to-end workflow covering preprocessing, image alignment and tissue segmentation.
+  pytorch: Used to build the models.
+  scikit-learn: Ridge, random forest and other regressors map image embeddings to gene expression.
+  git: The pipeline is released as the GutDecoder repository.
+  linux-shell: Used to run the pipeline.
+  hpc: Used to run the foundation models at scale.
+  presenting: Presented at ECDP and ISBC, with a best oral presentation prize and two best poster prizes.
+artifacts:
+- type: code
+  value: Kexin-xu-01/GutDecoder
+  title: GutDecoder on GitHub
+  url: https://github.com/Kexin-xu-01/GutDecoder
+  thumb: null
+- type: doi
+  value: EXO.2026.0020
+  title: 'Review: predicting spatial transcriptomics from histology images (EXO, 2026)'
+  url: https://www.sciexplor.com/exo/articles/EXO.2026.0020
+  thumb: null
 page: null

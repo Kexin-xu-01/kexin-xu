@@ -1,16 +1,23 @@
 id: cardiomegaly-diagnosis-system
-title: Developing an AI diagnosis system for cardiomegaly detection and report generation
+title: AI diagnosis of cardiomegaly with report generation
 short: Cardiomegaly AI
-summary: An AI system that detects cardiomegaly on X-rays and generates radiology reports.
-  Disease labels for the images were produced by applying named entity recognition to radiology
-  reports.
+org: Imperial College London
+summary: Detecting cardiomegaly on chest X-rays and generating radiology reports, with image labels mined
+  from reports by named entity recognition.
 start: 2023-06
 end: 2023-10
 skills:
 - nlp
+- multi-modal-learning
 - pytorch
 evidence:
-  nlp: Applied named entity recognition on radiology reports to generate disease labels for
-    X-ray images.
-artifacts: []
+  nlp: Applied named entity recognition to radiology reports to generate disease labels.
+  multi-modal-learning: Combined X-ray images with text from radiology reports.
+  pytorch: Used to build the models.
+artifacts:
+- type: doi
+  value: 10.1371/journal.pdig.0000835
+  title: Second-author paper, PLOS Digital Health (2025)
+  url: https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000835
+  thumb: null
 page: null

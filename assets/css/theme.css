@@ -437,3 +437,18 @@ a { color: var(--accent); text-underline-offset: 2px; }
     margin-top: var(--space-2);
   }
 }
+
+/* --- publications and awards ------------------------------------------ */
+.pubs { padding-left: 1.4rem; }
+.pub { margin-bottom: 0.8rem; line-height: 1.5; }
+.pub__status {
+  display: inline-block; margin-left: 0.3rem; font-size: 0.7rem; padding: 0 0.45rem;
+  border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft);
+}
+.awards { list-style: none; padding: 0; }
+.awards li { display: flex; gap: var(--space-2); padding: 0.45rem 0; border-bottom: 1px solid var(--rule); }
+.award__year { flex: 0 0 6.5rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .awards li { flex-direction: column; gap: 0.1rem; }
+  .award__year { flex: none; }
+}

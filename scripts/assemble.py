@@ -83,6 +83,11 @@ def main() -> int:
         "projects": projects,
         "edges": edges,
     }
+    # Optional extras, outside the contract's required keys: read by render_pages.py only.
+    for extra in ("publications", "awards"):
+        path = CONTENT / f"{extra}.yml"
+        if path.exists():
+            data[extra] = load_yaml(path) or []
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

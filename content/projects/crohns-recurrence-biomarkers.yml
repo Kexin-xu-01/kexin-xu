@@ -1,17 +1,25 @@
 id: crohns-recurrence-biomarkers
-title: Identifying biomarkers for Crohn's disease recurrence from spatial transcriptomics
+title: Biomarkers for Crohn's disease recurrence from spatial transcriptomics
 short: Crohn's ST biomarkers
-summary: Searches for biomarkers of Crohn's disease recurrence in spatial transcriptomics
-  data. The analysis covers quality control, batch effect correction, clustering, cell deconvolution,
-  differential expression and pathway analysis.
-start: null
+org: University of Oxford
+summary: End-to-end Visium spatial transcriptomics analysis to find biomarkers of Crohn's disease recurrence.
+start: 2023-10
 end: null
 skills:
+- spatial-transcriptomics
 - bioinformatics
 - python
 - r
 evidence:
-  bioinformatics: Performed end-to-end Visium ST analysis including QC, batch effect correction,
-    clustering, cell deconvolution, differential expression analysis and pathway analysis.
-artifacts: []
+  spatial-transcriptomics: Visium spatial transcriptomics of Crohn's disease tissue is the data.
+  bioinformatics: QC, batch effect correction, clustering, cell deconvolution, differential expression
+    and pathway analysis.
+  python: Used for the Visium analysis.
+  r: Used for the Visium analysis.
+artifacts:
+- type: doi
+  value: 10.1038/s41586-025-09744-y
+  title: Spatial fibroblast niches define Crohn's fistulae (Nature, 2025)
+  url: https://www.nature.com/articles/s41586-025-09744-y
+  thumb: null
 page: null

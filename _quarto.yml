@@ -25,7 +25,7 @@ project:
 website:
   title: "Kexin Xu"
   # One line about the person, used by search engines and when the link is shared.
-  description: "Kexin Xu is a DPhil student in Medical Sciences (Computational Biology) at the University of Oxford, working on deep learning to predict spatial transcriptomic…"
+  description: "Kexin Xu, DPhil student in Computational Biology at the University of Oxford: spatial transcriptomics, digital pathology and AI agents."
   search: false
   # A docked profile card on the left and the sections beside it: the layout of a printed
   # academic CV, kept on screen while you read. No photograph: a CV uploads no picture, and
@@ -33,7 +33,7 @@ website:
   sidebar:
     - id: profile
       title: "Kexin Xu"
-      subtitle: "University of Oxford"
+      subtitle: "DPhil, University of Oxford"
       style: docked
       collapse-level: 1
       contents:
@@ -41,14 +41,25 @@ website:
           text: Home
         - href: timeline.qmd
           text: Timeline
-        - section: "Projects"
-          contents: projects
+        - href: projects/index.qmd
+          text: Projects
+        - href: publications.qmd
+          text: Publications
         - href: skills.qmd
           text: Skills
-      tools: []
+      tools:
+        - icon: envelope
+          href: mailto:kexin.xu@bnc.ox.ac.uk
+          aria-label: Email
+        - icon: github
+          href: https://github.com/Kexin-xu-01
+          aria-label: GitHub
+        - icon: linkedin
+          href: https://www.linkedin.com/in/kexinxuoxford/
+          aria-label: LinkedIn
   page-footer:
     left: "Kexin Xu"
-    center: "Built from a CV: every page is generated from one data file, not typed in HTML."
+    center: ""
     right: ""
 format:
   html:

@@ -5,7 +5,7 @@
   end: null
   place: null
   url: null
-  note: Post-training a security-aware agent with synthetic data; contributions to the open-source
+  note: Post-training a security-aware agent with SFT and RL on synthetic data; contributor to the open-source
     projects nono and deepfabric.
 - kind: employment
   role: AI Scientist
@@ -14,8 +14,8 @@
   end: 2026-09
   place: null
   url: null
-  note: Developing a self-improving biomedical AI co-scientist and designing tiered bioinformatics
-    tasks and rubrics to evaluate agent performance.
+  note: Developed a self-improving biomedical AI co-scientist, and an interpretable multi-modal pipeline
+    for IBD diagnosis.
 - kind: employment
   role: AI Researcher
   org: INIA Biosciences
@@ -23,8 +23,8 @@
   end: 2024-07
   place: null
   url: null
-  note: Predicting psoriasis progression from skin photos using contrastive learning; delivered
-    an end-to-end pipeline with a graphical interface for an investor demo.
+  note: Predicting psoriasis progression from skin photos using contrastive learning; delivered an end-to-end
+    pipeline with a graphical interface for an investor demo.
 - kind: education
   role: DPhil in Medical Sciences - Computational Biology
   org: University of Oxford
@@ -32,8 +32,7 @@
   end: 2027-07
   place: Oxford
   url: null
-  note: 'Primary project: using deep learning to predict spatial transcriptomics from gut
-    histology.'
+  note: 'Primary project: using deep learning to predict spatial transcriptomics from gut histology.'
 - kind: employment
   role: AI Research Associate
   org: Equitech Futures
@@ -41,8 +40,8 @@
   end: 2023-06
   place: null
   url: null
-  note: Predicting breast cancer stages from histology; led an international team of four;
-    4th place in the global Nightingale Breast Cancer Data Challenge.
+  note: Predicting breast cancer stages from histology; led an international team of four; 4th place in
+    the global Nightingale Breast Cancer Data Challenge.
 - kind: education
   role: BSc in Medical Biosciences
   org: Imperial College London
@@ -50,5 +49,4 @@
   end: 2023-06
   place: London
   url: null
-  note: First Class Honours (76.4%); two Academic Excellence Prizes and three Best Module
-    Prizes.
+  note: First Class Honours (76.4%); two Academic Excellence Prizes and three Best Module Prizes.

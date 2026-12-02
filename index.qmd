@@ -7,17 +7,24 @@ format:
     page-layout: full
 ---
 
-Kexin Xu is a DPhil student in Medical Sciences (Computational Biology) at the University of Oxford, working on deep learning to predict spatial transcriptomics from gut histology. They have worked on agentic AI, LLM post-training and multi-omics as an AI Scientist at AstraZeneca, a Founding AI Researcher at nolabs.ai and an AI Researcher at INIA Biosciences. Kexin holds a first-class BSc in Medical Biosciences from Imperial College London and is a Clarendon Scholar.
+I am a DPhil student in Computational Biology at the University of Oxford, supported by the Clarendon Scholarship. My DPhil uses deep learning to predict spatial transcriptomics from gut histology.
+
+Outside the DPhil I work on AI agents. I am a Founding AI Researcher at [nolabs.ai](https://nolabs.ai), where I post-train security-aware agents, and I spent summer 2026 as an AI Scientist at AstraZeneca, building a self-improving biomedical AI co-scientist. Before Oxford I did a BSc in Medical Biosciences at Imperial College London, graduating with First Class Honours.
+
+[Email](mailto:kexin.xu@bnc.ox.ac.uk) · [GitHub](https://github.com/Kexin-xu-01) · [LinkedIn](https://www.linkedin.com/in/kexinxuoxford/)
 
 ## Selected projects
 
 {{< include _generated/front-projects.qmd >}}
 
+[All projects →](projects/index.qmd)
+
 ## Recent positions
 
 {{< include _generated/front-timeline.qmd >}}
 
-::: {.callout-note appearance="simple"}
-Full [timeline](timeline.qmd), [projects](projects/index.qmd) and [skills](skills.qmd) have their
-own pages in the panel on the left.
-:::
+[Full timeline →](timeline.qmd)
+
+## Awards
+
+{{< include _generated/awards.qmd >}}

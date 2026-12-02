@@ -43,6 +43,10 @@ def word(count: int) -> str:
 
 
 def span(start: str | None, end: str | None) -> str:
+    if not start:
+        return when(end) if end else ""
+    if start == end:
+        return when(start)
     return f"{when(start)} – {when(end)}"
 
 
@@ -50,9 +54,14 @@ def esc(value: object) -> str:
     return html.escape(str(value))
 
 
-def sort_key(entry: dict) -> str:
-    """Newest first; an ongoing entry sorts above everything that started before it."""
-    return entry.get("start") or "0000"
+def sort_key(entry: dict) -> tuple[str, str]:
+    """Newest first: ongoing entries on top, then by end date, then by start date."""
+    return (entry.get("end") or "9999", entry.get("start") or "0000")
+
+
+def yq(value: object) -> str:
+    """A string safe to put in YAML front matter."""
+    return json.dumps(str(value), ensure_ascii=False)
 
 
 # ---------------------------------------------------------------- pieces of markup
@@ -86,24 +95,33 @@ def timeline_items(entries: list[dict]) -> str:
 
 def project_card(project: dict, labels, cats, href_prefix: str = "") -> str:
     outputs = len(project["artifacts"])
-    outputs_text = f"{outputs} output{'s' if outputs != 1 else ''}" if outputs else "in progress"
+    if outputs:
+        meta = f"{word(outputs).capitalize()} output{'s' if outputs != 1 else ''}"
+    elif not project.get("end"):
+        meta = "Ongoing"
+    else:
+        meta = ""
+    meta_html = f'<span class="card__meta">{esc(meta)}</span>' if meta else ""
+    where = f" · {project['org']}" if project.get("org") else ""
     return (
         f'<a class="card" href="{esc(href_prefix + project["id"])}.html">'
-        f'<span class="card__when">{esc(span(project["start"], project["end"]))}</span>'
+        f'<span class="card__when">{esc(span(project["start"], project["end"]) + where)}</span>'
         f'<span class="card__title">{esc(project["title"])}</span>'
         f'<span class="card__summary">{esc(project["summary"])}</span>'
         f"{chip_row(project['skills'], labels, cats)}"
-        f'<span class="card__meta">{esc(outputs_text)}</span>'
+        f"{meta_html}"
         f"</a>"
     )
 
 
 def artifacts_block(artifacts: list[dict]) -> str:
     if not artifacts:
-        return '<p class="muted">No paper, poster, code or dataset attached to this project yet.</p>'
+        return ""
+    names = {"doi": "paper", "pdf": "paper", "code": "code", "poster": "poster",
+             "slides": "slides", "dataset": "data", "video": "video", "other": "link"}
     items = []
     for a in artifacts:
-        badge = f'<span class="artifact__type">{esc(a["type"])}</span>'
+        badge = f'<span class="artifact__type">{esc(names.get(a["type"], a["type"]))}</span>'
         title = esc(a.get("title") or a.get("value") or "output")
         if a.get("url"):
             items.append(f'<li class="artifact">{badge}<a href="{esc(a["url"])}">{title}</a></li>')
@@ -119,6 +137,38 @@ def project_body(project_id: str) -> str:
         return ""
     text = path.read_text(encoding="utf-8")
     return re.sub(r"^#\s+.*?\n", "", text, count=1).strip()
+
+
+def publications_list(pubs: list[dict], name: str) -> str:
+    """Numbered list, newest first, with the site owner's name in bold."""
+    if not pubs:
+        return ""
+    surname, _, given = name.partition(" ")
+    me = re.compile(rf"\b{re.escape(given or surname)}\s+{re.escape((surname or 'X')[0])}\.?|\bXu K\.?")
+    items = []
+    for pub in pubs:
+        authors = esc(pub["authors"])
+        authors = me.sub(lambda m: f"<strong>{m.group(0)}</strong>", authors)
+        venue = esc(pub["venue"])
+        if pub.get("url"):
+            venue = f'<a href="{esc(pub["url"])}"><em>{venue}</em></a>'
+        else:
+            venue = f"<em>{venue}</em>"
+        status = f' <span class="pub__status">{esc(pub["status"])}</span>' if pub.get("status") else ""
+        year = f" ({esc(pub['year'])})" if pub.get("year") else ""
+        items.append(f'<li class="pub">{authors} {esc(pub["title"])}. {venue}{year}.{status}</li>')
+    return f'<ol class="pubs">{"".join(items)}</ol>'
+
+
+def awards_list(awards: list[dict]) -> str:
+    if not awards:
+        return ""
+    rows = "".join(
+        f'<li><span class="award__year">{esc(a.get("year") or "")}</span>'
+        f'<span>{esc(a["text"])}</span></li>'
+        for a in awards
+    )
+    return f'<ul class="awards">{rows}</ul>'
 
 
 PERIOD_FILE = ROOT / "content" / "periods.yml"
@@ -209,32 +259,32 @@ def main() -> int:
     projects = sorted(data["projects"], key=sort_key, reverse=True)
     timeline = sorted(data["timeline"], key=sort_key, reverse=True)
 
-    # front page: three selected projects (A's choice: one from each period) and the last three entries
-    selected = ["greenspace-childhood-weight", "atrial-fibrillation-sdoh", "extreme-heat-cardiovascular"]
-    selected = [p for p in selected if any(q["id"] == p for q in projects)] or [p["id"] for p in projects[:3]]
-    featured = [q for pid in selected for q in projects if q["id"] == pid]
+    # front page: projects marked `featured: true` in content/projects/, else the newest three
+    featured = [p for p in projects if p.get("featured")] or projects[:3]
     write(
         GEN / "front-projects.qmd",
         f'<div class="card-grid">'
         f'{"".join(project_card(p, labels, cats, "projects/") for p in featured)}</div>',
     )
     write(GEN / "front-timeline.qmd", timeline_items(timeline[:3]))
+    write(GEN / "publications.qmd", publications_list(data.get("publications") or [], data["person"]["name"]))
+    write(GEN / "awards.qmd", awards_list(data.get("awards") or []))
 
     # projects page: one tab per period, and the page itself, so the tabs follow the data
     tabs = periods(projects)
     written = []
     for key, label, _ in tabs:
         cards = [p for p in projects if period_of(p, tabs) == key]
-        body = "\n".join(project_card(p, labels, cats) for p in cards) or '<p class="muted">Nothing here yet.</p>'
+        if not cards:
+            continue
+        body = "\n".join(project_card(p, labels, cats) for p in cards)
         write(GEN / f"cards-{key}.qmd", f'<div class="card-grid">{body}</div>')
         written.append(f"## {label}\n\n{{{{< include ../_generated/cards-{key}.qmd >}}}}\n\n")
     write(
         ROOT / "projects" / "index.qmd",
-        f"""<!-- GENERATED by scripts/render_pages.py from build/site-data.json.
-     Do not edit: the next render overwrites it. Change content/ or the script. -->
----
-title: "All projects"
-subtitle: "{word(len(projects)).capitalize()} project{'s' if len(projects) != 1 else ''}, newest first — one page each"
+        f"""---
+title: "Projects"
+subtitle: "Research and industry projects, newest first"
 format:
   html:
     page-layout: full
@@ -244,28 +294,22 @@ format:
 
 {''.join(written)}
 :::
-
-::: {{.callout-note appearance="simple"}}
-Each card opens the project's page: what it was, the skills it used, and every paper,
-poster or dataset that came out of it.
-:::
 """,
         generated=False,
     )
 
     # skills page: the graph shell stays empty for C; this table is the readable fallback
+    titles = {p["id"]: p["title"] for p in projects}
     for cat, _ in CATEGORIES:
         rows = []
         for skill in [s for s in data["skills"] if s["category"] == cat]:
-            used = [
-                next(p["title"] for p in projects if p["id"] == e["project"])
-                for e in data["edges"]
-                if e["skill"] == skill["id"]
-            ]
+            used = [titles[e["project"]] for e in data["edges"] if e["skill"] == skill["id"]]
+            if not used:
+                continue
             cells = "".join(f'<span class="chip chip--{cat}">{esc(t)}</span>' for t in used)
             rows.append(
                 f'<tr><td><strong>{esc(skill["label"])}</strong></td>'
-                f'<td class="num">{len(used)}</td><td>{cells or "<em>no project yet</em>"}</td></tr>'
+                f'<td class="num">{len(used)}</td><td>{cells}</td></tr>'
             )
         write(
             GEN / f"skills-{cat}.qmd",
@@ -273,26 +317,33 @@ poster or dataset that came out of it.
             f"<th>Used in</th></tr></thead><tbody>{''.join(rows)}</tbody></table>",
         )
 
-    # one page per project
+    # one page per project. Front matter must be the first thing in the file, or Quarto
+    # prints it as text.
     for project in projects:
         pid = project["id"]
-        body = project_body(pid)
+        subtitle = span(project["start"], project["end"])
+        if project.get("org"):
+            subtitle = f"{subtitle} · {project['org']}" if subtitle else project["org"]
+        outputs = artifacts_block(project["artifacts"])
         write(
             ROOT / "projects" / f"{pid}.qmd",
-            f"""# GENERATED by scripts/render_pages.py from build/site-data.json and
-# content/projects/{pid}.md. Do not edit: the next render overwrites it.
+            f"""---
+title: {yq(project['title'])}
+subtitle: {yq(subtitle)}
+description: {yq(project['summary'])}
+sidebar: profile
 ---
-title: "{project['title']}"
-subtitle: "{span(project['start'], project['end'])}"
----
+
+<!-- GENERATED by scripts/render_pages.py from build/site-data.json and
+     content/projects/{pid}.md. Do not edit: the next render overwrites it. -->
 
 {chip_row(project['skills'], labels, cats)}
 
-{body}
+{project_body(pid) or project['summary']}
 
-## Output
+{"## Outputs" if outputs else ""}
 
-{artifacts_block(project['artifacts'])}
+{outputs}
 """,
             generated=False,
         )

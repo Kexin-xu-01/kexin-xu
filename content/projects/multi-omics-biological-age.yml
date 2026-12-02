@@ -1,24 +1,38 @@
 id: multi-omics-biological-age
-title: Developing multi-omics predictors of biological age
+title: Multi-omics predictors of biological age
 short: Multi-omics ageing
-summary: Builds a multivariate predictor of biological age from epigenomic and metabolomic
-  data, and includes an automatic feature selection tool for interpretability and feature
-  stability.
+org: Imperial College London
+summary: Statistical models on epigenomic and metabolomic data that predict biological age, with automatic
+  feature selection for interpretability and stability.
 start: 2022-10
 end: 2024-12
 skills:
 - multi-omics
+- statistical-modelling
+- epidemiology
+- interpretability
 - r
 - hpc
 - git
-- statistical-modelling
-- interpretability
+- presenting
 evidence:
-  multi-omics: Used statistical models on epigenomics and metabolomics data to build a multivariate
-    age predictor.
-  statistical-modelling: Used various statistical models on epigenomics and metabolomics data
-    to build a multivariate age predictor.
-  interpretability: Implemented an automatic feature selection tool for interpretability and
-    feature stability.
-artifacts: []
+  multi-omics: Combined epigenomics and metabolomics into one age predictor.
+  statistical-modelling: Compared several statistical models to build a multivariate age predictor.
+  epidemiology: A multicohort study across Britain, Ireland and the USA.
+  interpretability: Implemented an automatic feature selection tool for interpretability and feature stability.
+  r: Used to build the models and the feature selection tool.
+  hpc: Used to run the models.
+  git: Used for version control.
+  presenting: Five oral presentations to technical and general audiences of up to 300.
+artifacts:
+- type: doi
+  value: 10.1111/acel.14484
+  title: First-author paper, Aging Cell (2025)
+  url: https://onlinelibrary.wiley.com/doi/10.1111/acel.14484
+  thumb: null
+- type: poster
+  value: poster
+  title: Poster, Wellcome Connecting Science Multi-omics in Metabolic Disease 2023
+  url: https://drive.google.com/file/d/1i4VQM7Qtp7CdjH7LPDlekgMKaS_W5Pmp/view?usp=sharing
+  thumb: null
 page: null

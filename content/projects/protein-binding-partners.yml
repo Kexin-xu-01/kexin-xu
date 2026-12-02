@@ -1,15 +1,22 @@
 id: protein-binding-partners
-title: Developing a pipeline to alter binding partners of proteins
+title: A pipeline to change the binding partners of proteins
 short: Protein binding design
-summary: A computational pipeline that changes which partners a protein binds, by locating
-  ligand-binding residues, mutating them and predicting the resulting structures. It led the
-  computational section of a multidisciplinary team project.
+org: Imperial College London
+summary: Finding ligand-binding residues, mutating them and predicting the mutant structures to change
+  what a protein binds.
 start: 2021-03
 end: 2021-10
 skills:
 - protein-structure-prediction
+- team-leadership
 evidence:
-  protein-structure-prediction: Identified ligand-binding residues, mutated residues, predicted
-    mutant structures and analysed ligand binding.
-artifacts: []
+  protein-structure-prediction: Predicted mutant structures with AlphaFold2 and analysed ligand binding
+    and docking.
+  team-leadership: Led the computational section of a multidisciplinary team.
+artifacts:
+- type: pdf
+  value: preprint
+  title: Preprint
+  url: https://arxiv.idec.io/article/Q8QU85D3KE69/
+  thumb: null
 page: null

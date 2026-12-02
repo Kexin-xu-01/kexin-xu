@@ -1,14 +1,28 @@
 id: interpretable-random-forest
-title: Developing an interpretable random forest for correlated biomedical data
-short: Interpretable forest
-summary: A model for classifying correlated biomedical data whose decisions are made easier
-  to interpret, applied to NMR metabolomics data.
+title: Interpretable random forests for correlated biomedical data
+short: LAVASET
+org: Imperial College London
+summary: LAVASET, a tree ensemble that stays interpretable on correlated data such as NMR metabolomics
+  spectra.
 start: 2021-07
 end: 2021-10
 skills:
 - interpretability
+- multi-omics
+- matlab
 evidence:
-  interpretability: Enhanced the interpretability of classification models on NMR metabolomics
-    data.
-artifacts: []
+  interpretability: Enhanced the interpretability of classification models on NMR metabolomics.
+  multi-omics: Applied to NMR metabolomics data.
+  matlab: Used to implement the method.
+artifacts:
+- type: doi
+  value: 10.1093/bioinformatics/btae101
+  title: Second-author paper, Bioinformatics (2024)
+  url: https://academic.oup.com/bioinformatics/article/40/3/btae101/7612229
+  thumb: null
+- type: poster
+  value: poster
+  title: Poster, European Computational Biology Conference 2022
+  url: https://drive.google.com/file/d/1LQtd4MTI2Gl5skVkBEQrl1mc3FriPU7h/view?usp=sharing
+  thumb: null
 page: null
