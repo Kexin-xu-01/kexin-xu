@@ -107,11 +107,13 @@ def logo_img(org: str | None, prefix: str, cls: str) -> str:
 
 
 def project_card(project: dict, labels, cats, href_prefix: str = "", root: str = "../") -> str:
-    where = f" · {project['org']}" if project.get("org") else ""
+    org = project.get("org")
+    org_line = (f'<span class="card__org">{logo_img(org, root, "card__logo")}{esc(org)}</span>'
+                if org else "")
     return (
         f'<a class="card" href="{esc(href_prefix + project["id"])}.html">'
-        f'<span class="card__top">{logo_img(project.get("org"), root, "card__logo")}'
-        f'<span class="card__when">{esc(span(project["start"], project["end"]) + where)}</span></span>'
+        f'<span class="card__when">{esc(span(project["start"], project["end"]))}</span>'
+        f"{org_line}"
         f'<span class="card__title">{esc(project["title"])}</span>'
         f'<span class="card__summary">{esc(project["summary"])}</span>'
         f"{chip_row(project['skills'], labels, cats)}"

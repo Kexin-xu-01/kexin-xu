@@ -313,9 +313,9 @@ main h3, main .h3 { font-size: 1.2rem; }
 #title-block-header .title { font-size: 2.1rem; }
 
 /* Organisation logos on project cards and pages */
-.card__top { display: flex; align-items: center; gap: 0.55rem; }
+.card__org { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--ink-soft); margin: 0.1rem 0 0.3rem; }
 .card__logo, .project-logo {
   object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 6px;
 }
-.card__logo { width: 1.9rem; height: 1.9rem; flex: 0 0 1.9rem; }
+.card__logo { width: 1rem; height: 1rem; flex: 0 0 1rem; border-radius: 3px; }
 .project-logo { display: block; width: 3rem; height: 3rem; margin-bottom: var(--space-1); }
