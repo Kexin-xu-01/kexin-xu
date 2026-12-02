@@ -33,8 +33,6 @@ website:
   sidebar:
     - id: profile
       title: "Kexin Xu"
-      logo: assets/img/portrait.jpg
-      logo-alt: "Photo of Kexin Xu"
       subtitle: "DPhil, University of Oxford"
       style: docked
       collapse-level: 1
