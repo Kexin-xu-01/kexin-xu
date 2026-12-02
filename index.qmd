@@ -4,6 +4,9 @@ title-block-style: none
 format:
   html:
     page-layout: full
+    css:
+      - assets/css/theme.css
+      - assets/css/graph.css
 ---
 
 <img class="home-photo" src="assets/img/portrait.jpg" alt="Photo of Kexin Xu">
@@ -12,4 +15,33 @@ I am a DPhil student in Computational Biology at the University of Oxford, suppo
 
 Outside the DPhil I work on AI agents. I am a Founding AI Researcher at [nolabs.ai](https://nolabs.ai), where I post-train security-aware agents, and I spent summer 2026 as an AI Scientist at AstraZeneca, building a self-improving biomedical AI co-scientist. Before Oxford I did a BSc in Medical Biosciences at Imperial College London, graduating with First Class Honours.
 
-[Email](mailto:kexin.xu@bnc.ox.ac.uk) · [GitHub](https://github.com/Kexin-xu-01) · [LinkedIn](https://www.linkedin.com/in/kexinxuoxford/)
+[Email](mailto:kexin.xu@bnc.ox.ac.uk) · [Google Scholar](https://scholar.google.com/citations?user=_iw7rx8AAAAJ&hl=en) · [GitHub](https://github.com/Kexin-xu-01) · [LinkedIn](https://www.linkedin.com/in/kexinxuoxford/)
+
+## Skills
+
+```{=html}
+<div class="graph-toolbar">
+  <input id="graph-search" type="search" placeholder="Find a skill…" aria-label="Find a skill">
+  <button class="graph-filter" data-graph-filter="all" aria-pressed="true">All</button>
+  <button class="graph-filter" data-graph-filter="language" aria-pressed="false">Language</button>
+  <button class="graph-filter" data-graph-filter="method" aria-pressed="false">Method</button>
+  <button class="graph-filter" data-graph-filter="tool" aria-pressed="false">Tool</button>
+  <button class="graph-filter" data-graph-filter="domain" aria-pressed="false">Domain</button>
+</div>
+
+<div id="skill-graph" class="skill-graph"
+     aria-label="Graph of skills and the projects that use them. Use the arrow keys to move between skills and see the details below, or use the table at the end of the page."
+     role="application"></div>
+
+<div id="graph-tooltip" class="graph-tooltip" hidden></div>
+
+<section id="graph-panel" class="graph-panel" aria-live="polite" aria-atomic="false"></section>
+
+<p id="graph-notice" class="graph-notice" hidden></p>
+```
+
+```{=html}
+<script src="assets/js/vendor/cytoscape.min.js"></script>
+<script src="assets/js/graph-data.js"></script>
+<script src="assets/js/graph.js"></script>
+```

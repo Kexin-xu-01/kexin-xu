@@ -1,5 +1,11 @@
 ---
-title: "Publications"
+title: "Publications & Awards"
 ---
 
+## Publications
+
 {{< include _generated/publications.qmd >}}
+
+## Awards
+
+{{< include _generated/awards.qmd >}}

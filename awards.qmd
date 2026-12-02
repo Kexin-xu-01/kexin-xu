@@ -1,5 +1,0 @@
----
-title: "Awards"
----
-
-{{< include _generated/awards.qmd >}}

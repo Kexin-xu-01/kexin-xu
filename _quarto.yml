@@ -46,15 +46,14 @@ website:
         - href: projects/index.qmd
           text: Projects
         - href: publications.qmd
-          text: Publications
-        - href: awards.qmd
-          text: Awards
-        - href: skills.qmd
-          text: Skills
+          text: Publications & Awards
       tools:
         - icon: envelope
           href: mailto:kexin.xu@bnc.ox.ac.uk
           aria-label: Email
+        - icon: mortarboard
+          href: "https://scholar.google.com/citations?user=_iw7rx8AAAAJ&hl=en"
+          aria-label: Google Scholar
         - icon: github
           href: https://github.com/Kexin-xu-01
           aria-label: GitHub
@@ -67,9 +66,7 @@ website:
     right: ""
 format:
   html:
-    theme:
-      light: cosmo
-      dark: [cosmo, assets/css/dark.scss] # follows the reader's system setting, no JavaScript
+    theme: cosmo
     css: assets/css/theme.css
     toc: false
     smooth-scroll: true
