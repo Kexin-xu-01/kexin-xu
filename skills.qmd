@@ -15,7 +15,6 @@ format:
   <button class="graph-filter" data-graph-filter="method" aria-pressed="false">Method</button>
   <button class="graph-filter" data-graph-filter="tool" aria-pressed="false">Tool</button>
   <button class="graph-filter" data-graph-filter="domain" aria-pressed="false">Domain</button>
-  <span class="graph-stats" id="graph-stats"></span>
 </div>
 
 <div id="skill-graph" class="skill-graph"

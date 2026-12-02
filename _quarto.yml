@@ -71,7 +71,7 @@ format:
     smooth-scroll: true
     link-external-newwindow: true
     grid:
-      body-width: 740px
+      body-width: 1040px
       sidebar-width: 300px
       margin-width: 0px
 

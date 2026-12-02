@@ -1,4 +1,4 @@
-# Multi-omics biological age
+# Multi-omics predictors of biological age
 
 I used statistical models on epigenomic and metabolomic data to build a multivariate predictor of biological age, and implemented an automatic feature selection tool for interpretability and feature stability.
 

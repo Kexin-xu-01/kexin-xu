@@ -1,53 +1,66 @@
-/* ---------------------------------------------------------------- timeline --
-   Drawn by timeline.qmd. A centre line with education on the left and employment on the
-   right. Each entry's marker on the line is coloured and sized by how long it lasted:
-   --mix (0-100%) blends --dur-short into --dur-long, --share (0-1) sets the marker length. */
+/* Timeline page. A vertical time scale down the middle: education on the left, employment on
+   the right. Each entry is a bar from its start to its end date, coloured by how long it
+   lasted (--mix blends --dur-short into --dur-long). Cards sit at the top of their bar; the
+   script in timeline.qmd only moves a card down when it would overlap the one above. */
 
 :root { --dur-short: #b9ddd8; --dur-long: #1f5f59; }
 .quarto-dark { --dur-short: #2c4a47; --dur-long: #7fd6cb; }
 
-.tl-legend {
-  display: flex; align-items: center; justify-content: center; gap: var(--space-1);
-  margin: 0 0 var(--space-3); color: var(--ink-soft); font-size: 0.8rem;
-}
-.tl-legend__scale {
-  display: inline-block; width: 8rem; height: 0.5rem; border-radius: 999px;
-  background: linear-gradient(to right, var(--dur-short), var(--dur-long));
-}
-
-.tl {
-  list-style: none; margin: 0 auto; padding: 0; max-width: 56rem;
-  display: grid;
-  grid-template-columns: 1fr 2.5rem 1fr;
-  grid-auto-rows: minmax(3.2rem, auto);
-  column-gap: 0.75rem;
+.tlx {
+  --pm: 17px;            /* height of one month */
+  --gutter: 3.4rem;      /* half the width of the centre strip */
+  --axis: 50%;
+  position: relative;
+  margin: 0;
+  height: calc(var(--span) * var(--pm));
   /* the centre line */
-  background: linear-gradient(var(--rule), var(--rule)) center / 2px 100% no-repeat;
+  background: linear-gradient(var(--rule), var(--rule)) var(--axis) 0 / 2px 100% no-repeat;
 }
-.tl-item { display: contents; }
 
-.tl-marker {
-  grid-column: 2; grid-row: var(--row) / span 2;
-  justify-self: center; align-self: start;
-  margin-top: 0.4rem;
-  width: 0.75rem;
-  height: calc(0.75rem + var(--share) * 3.5rem);
+.tl-heads {
+  display: grid; grid-template-columns: 1fr 6.8rem 1fr;
+  margin: 0 0 var(--space-2);
+  font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft);
+}
+.tl-heads span:first-child { text-align: right; }
+
+/* Years on the line */
+.tlx-year {
+  position: absolute; top: calc(var(--at) * var(--pm)); left: var(--axis);
+  transform: translate(-50%, -50%);
+  padding: 0.05rem 0.3rem; background: var(--paper);
+  font-size: 0.72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+}
+
+/* Duration bars, true to scale */
+.tlx-bar {
+  position: absolute;
+  top: calc(var(--at) * var(--pm));
+  height: calc(var(--len) * var(--pm) - 3px);
+  width: 0.6rem;
   border-radius: 999px;
   background: color-mix(in oklab, var(--dur-long) var(--mix), var(--dur-short));
-  box-shadow: 0 0 0 3px var(--paper);
 }
+.tlx-bar--left { right: calc(100% - var(--axis) + 1.4rem + var(--lane) * 0.9rem); }
+.tlx-bar--right { left: calc(var(--axis) + 1.4rem + var(--lane) * 0.9rem); }
 
+/* Cards */
 .tl-card {
-  grid-row: var(--row) / span 2; align-self: start;
-  margin-bottom: var(--space-2);
   padding: 0.7rem 0.9rem;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   --edge: color-mix(in oklab, var(--dur-long) var(--mix), var(--dur-short));
 }
-.tl-item--left .tl-card { grid-column: 1; border-right: 4px solid var(--edge); }
-.tl-item--right .tl-card { grid-column: 3; border-left: 4px solid var(--edge); }
+.tlx-card { position: absolute; top: calc(var(--at) * var(--pm)); }
+.tlx-card--left {
+  left: 0; right: calc(100% - var(--axis) + var(--gutter));
+  border-right: 4px solid var(--edge);
+}
+.tlx-card--right {
+  left: calc(var(--axis) + var(--gutter)); right: 0;
+  border-left: 4px solid var(--edge);
+}
 
 .tl-card p { margin: 0; }
 .tl-when {
@@ -62,28 +75,19 @@
 .tl-org { color: var(--ink-soft); font-size: 0.9rem; }
 .tl-card .tl-note { margin-top: 0.4rem; font-size: 0.85rem; line-height: 1.45; }
 
-.tl-heads {
-  display: grid; grid-template-columns: 1fr 2.5rem 1fr; column-gap: 0.75rem;
-  max-width: 56rem; margin: 0 auto var(--space-1);
-  font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft);
-}
-.tl-heads span:first-child { text-align: right; }
-
-/* Phone: one column, the line on the left. */
+/* Phone: the line on the left, all bars beside it, cards in one column. */
 @media (max-width: 40rem) {
   .tl-heads { display: none; }
-  .tl {
-    grid-template-columns: 1.5rem 1fr;
-    background-position: 0.75rem 0;
+  .tlx { --axis: 1.4rem; --pm: 11px; }
+  .tlx-bar--left, .tlx-bar--right {
+    right: auto; left: calc(var(--axis) + 1.2rem + var(--one-lane) * 0.8rem);
   }
-  .tl-marker { grid-column: 1; grid-row: auto; }
-  .tl-item--left .tl-card, .tl-item--right .tl-card {
-    grid-column: 2; grid-row: auto;
+  .tlx-card--left, .tlx-card--right {
+    left: calc(var(--axis) + 3.8rem); right: 0;
     border-right: 1px solid var(--rule); border-left: 4px solid var(--edge);
   }
 }
 
 @media print {
-  .tl-marker, .tl-legend__scale, .tl-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .tl-card { break-inside: avoid; }
+  .tlx-bar, .tl-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

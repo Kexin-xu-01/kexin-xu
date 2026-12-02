@@ -1,4 +1,4 @@
-# Spatial transcriptomics from histology
+# Predicting spatial transcriptomics from gut histology
 
 This is the primary project of my DPhil. Spatial transcriptomics measures gene expression across a tissue section, but it is expensive and rarely available for clinical samples. H&E slides are taken routinely. The aim is to predict spatial gene expression in gut tissue from H&E alone.
 

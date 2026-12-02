@@ -1,5 +1,5 @@
 id: protein-binding-partners
-title: Protein mutation
+title: A pipeline to change the binding partners of proteins
 short: Protein mutation
 org: Imperial College London
 summary: Finding ligand-binding residues, mutating them and predicting the mutant structures to change

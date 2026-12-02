@@ -1,4 +1,4 @@
-# Interpretable random forest
+# Interpretable random forests for correlated biomedical data
 
 Random forests lose interpretability when features are strongly correlated, as in NMR metabolomics spectra. This project improved the interpretability of classification models on that kind of data.
 

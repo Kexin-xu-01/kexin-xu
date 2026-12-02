@@ -54,7 +54,7 @@
 /* The canvas. Height is fixed so the page does not jump while the data loads. */
 .skill-graph {
   position: relative;
-  height: min(62vh, 520px);
+  height: min(78vh, 720px);
   margin: var(--space-2) 0;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -281,3 +281,5 @@
   font-size: 0.78rem;
   font-weight: 400;
 }
+
+.graph-panel:empty { display: none; }

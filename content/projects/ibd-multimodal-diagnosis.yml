@@ -1,6 +1,6 @@
 id: ibd-multimodal-diagnosis
-title: Multi-modal IBD diagnosis
-short: Multi-modal IBD
+title: Interpretable multi-modal IBD diagnosis
+short: Multi-modal IBD diagnosis
 org: AstraZeneca
 summary: Classifying inflammatory bowel disease from histology, RNA-seq, proteomics and clinical data,
   with interpretable histology features from vision-language models.

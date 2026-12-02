@@ -1,5 +1,5 @@
 id: security-aware-agent
-title: Security-aware agent
+title: Post-training a security-aware agent with synthetic data
 short: Security-aware agent
 org: nolabs.ai
 summary: Post-trained Qwen3-14B with SFT and RL on synthetic tool-calling data, reaching 5x accuracy and

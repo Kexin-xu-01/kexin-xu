@@ -63,8 +63,8 @@ def build(data: dict) -> dict:
     ] + [
         {
             "id": f"project:{project['id']}",
-            "label": project["title"],
-            # A name short enough for a tooltip; the full title stays on the node and panel.
+            # The graph shows the short name everywhere; project pages use the full title.
+            "label": project.get("short") or project["title"],
             "short": project.get("short") or project["title"],
             "kind": "project",
             "summary": project.get("summary") or "",

@@ -1,4 +1,4 @@
-# Psoriasis progression
+# Predicting psoriasis progression from skin photos
 
 At INIA Biosciences I built a model that predicts psoriasis progression from skin photos, using contrastive learning with Siamese networks.
 

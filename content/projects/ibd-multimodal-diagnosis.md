@@ -1,4 +1,4 @@
-# Multi-modal IBD diagnosis
+# Interpretable multi-modal IBD diagnosis
 
 A second project at AstraZeneca: a pipeline for diagnosing inflammatory bowel disease that a clinician can read.
 

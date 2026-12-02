@@ -1,4 +1,4 @@
-# T-cell receptor specificity
+# Predicting disease specificities of T-cell receptors
 
 A hackathon project at the Unravelling T-cell Recognition Hackathon in Oxford.
 

@@ -86,16 +86,16 @@
             "border-width": 2,
             "border-color": "#ffffff",
             label: "data(label)",
-            "font-size": 10,
+            "font-size": 13,
             "font-family": "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             color: "#1c1c1e",
             "text-valign": "bottom",
             "text-margin-y": 6,
             "text-wrap": "wrap",
-            "text-max-width": "104px",
+            "text-max-width": "120px",
             "text-outline-width": 2.5,
             "text-outline-color": "#ffffff",
-            "min-zoomed-font-size": 6,
+            "min-zoomed-font-size": 0,
             "transition-property": "opacity, border-width",
             "transition-duration": "120ms"
           }
@@ -104,18 +104,18 @@
           selector: "node[kind = 'project']",
           style: {
             shape: "round-rectangle",
-            width: "data(size)",
-            height: "data(size)",
+            width: 22,
+            height: 22,
             "background-color": "#1c1c1e",
             "font-weight": "bold",
-            "font-size": 11,
-            "text-valign": "center",
+            "font-size": 15,
+            "text-valign": "bottom",
             "text-halign": "center",
-            color: "#ffffff",
-            "text-outline-width": 0,
+            "text-margin-y": 6,
+            color: "#1c1c1e",
             "text-wrap": "wrap",
-            "text-max-width": "150px",
-            padding: "6px"
+            "text-max-width": "170px",
+            padding: "0px"
           }
         },
         {
@@ -152,8 +152,15 @@
         { selector: "node:selected", style: { "border-width": 4, "border-color": "#1c1c1e" } },
         { selector: "node:active", style: { "overlay-opacity": 0 } }
       ]),
-      layout: { name: "cose", animate: false, randomize: true, nodeRepulsion: 9000,
-                idealEdgeLength: 110, gravity: 0.6, numIter: 900, padding: 30 }
+      /* Label sizes count in the layout, so labels do not land on top of each other.
+*/
+      layout: { name: "cose", animate: false, randomize: true, nodeRepulsion: 22000, nodeOverlap: 200, componentSpacing: 80,
+                idealEdgeLength: 100, gravity: 0.6, numIter: 4000, padding: 30,
+                nodeDimensionsIncludeLabels: true,
+                /* Lay out across the whole box, so the graph is drawn at full size and the
+                   labels stay readable instead of shrinking to fit a tall, narrow cluster. */
+                boundingBox: { x1: 0, y1: 0, w: container.clientWidth || 800,
+                               h: container.clientHeight || 600 } }
     });
 
     /* ---- hover: one line, next to the pointer ----
@@ -316,8 +323,6 @@
 
     function clearPanel() {
       panel.textContent = "";
-      panel.appendChild(el("p", { class: "graph-panel-hint",
-        text: "Click a skill to see which projects used it and how, or a project to see its skills." }));
     }
 
     function select(nodeId) {

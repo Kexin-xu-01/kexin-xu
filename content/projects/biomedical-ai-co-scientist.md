@@ -1,4 +1,4 @@
-# Biomedical AI co-scientist
+# A self-improving biomedical AI co-scientist
 
 At AstraZeneca I worked on an AI co-scientist that carries out bioinformatics analyses and improves itself over time.
 

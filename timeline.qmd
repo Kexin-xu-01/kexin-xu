@@ -10,8 +10,9 @@ format:
 ---
 
 <!-- Reads build/site-data.json (or examples/sample-data.json until it exists) and writes
-     plain HTML at build time. Each entry's marker on the centre line is coloured, and sized,
-     by how long the entry lasted. -->
+     HTML at build time. The centre line is a time scale: each entry is a bar from its start
+     to its end date, coloured by how long it lasted, and its card sits at the top of the bar.
+     A few lines of script move a card down only when it would overlap the one above. -->
 
 ```{python}
 #| echo: false
@@ -30,13 +31,14 @@ entries = json.loads(DATA_FILE.read_text())["timeline"]
 
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+today = date.today()
+NOW = today.year * 12 + today.month - 1
 
 
 def month_index(value):
     """'2021-09' -> months since year 0; None (ongoing) -> this month."""
     if value is None:
-        today = date.today()
-        return today.year * 12 + today.month - 1
+        return NOW
     year, _, month = str(value).partition("-")
     return int(year) * 12 + (int(month) - 1 if month else 0)
 
@@ -50,58 +52,105 @@ def readable(value):
 
 def length(months):
     years, rest = divmod(months, 12)
-    parts = []
-    if years:
-        parts.append(f"{years} yr")
-    if rest:
-        parts.append(f"{rest} mo")
-    return " ".join(parts) or "1 mo"
+    return " ".join(p for p in (f"{years} yr" if years else "", f"{rest} mo" if rest else "") if p) or "1 mo"
 
 
-for entry in entries:
-    entry["_months"] = max(month_index(entry["end"]) - month_index(entry["start"]) + 1, 1)
+for e in entries:
+    e["_start"] = month_index(e["start"])
+    e["_end"] = month_index(e["end"]) + 1          # exclusive: the bar covers the end month
+    e["_months"] = e["_end"] - e["_start"]
+    e["_side"] = "left" if e["kind"] == "education" else "right"
 
-# Newest first: ongoing entries on top, then by end date, then by start date.
-entries.sort(key=lambda e: (e.get("end") or "9999", e.get("start") or "0000"), reverse=True)
-
+top = max(e["_end"] for e in entries)              # the scale runs from `top` (newest) down
+bottom = min(e["_start"] for e in entries)
 longest = max(e["_months"] for e in entries)
 
-# Each card spans two grid rows. A card on the other side from the previous one starts one
-# row later, so the two sides interleave; on the same side it starts two rows later.
-rows = []
-row, previous_side = 1, None
-for entry in entries:
-    side = "left" if entry["kind"] == "education" else "right"
-    if previous_side is not None:
-        row += 1 if side != previous_side else 2
-    previous_side = side
 
-    share = entry["_months"] / longest              # 0..1, drives colour and marker length
-    org = escape(entry["org"])
-    if entry.get("url"):
-        org = f'<a href="{escape(entry["url"])}">{org}</a>'
-    note = f'<p class="tl-note">{escape(entry["note"])}</p>' if entry.get("note") else ""
-    place = f' · {escape(entry["place"])}' if entry.get("place") else ""
+def lanes(items):
+    """Overlapping bars get separate lanes, so none hides another."""
+    ends, out = [], {}
+    for e in sorted(items, key=lambda e: -e["_end"]):
+        for i, free_from in enumerate(ends):
+            if e["_end"] <= free_from:
+                ends[i] = e["_start"]
+                out[id(e)] = i
+                break
+        else:
+            out[id(e)] = len(ends)
+            ends.append(e["_start"])
+    return out
 
-    rows.append(
-        f'<li class="tl-item tl-item--{side}" '
-        f'style="--row: {row}; --share: {share:.3f}; --mix: {round(100 * share)}%">'
-        f'<span class="tl-marker" aria-hidden="true"></span>'
-        f'<div class="tl-card">'
-        f'<p class="tl-when">{readable(entry["start"])} – {readable(entry["end"])}'
-        f'<span class="tl-length">{length(entry["_months"])}</span></p>'
-        f'<p class="tl-role">{escape(entry["role"])}</p>'
-        f'<p class="tl-org">{org}{place}</p>{note}'
-        f'</div></li>'
-    )
 
-legend = (
-    '<p class="tl-legend"><span>Shorter</span>'
-    '<span class="tl-legend__scale" aria-hidden="true"></span>'
-    f'<span>Longer ({length(longest)})</span></p>'
+side_lane = {}
+for side in ("left", "right"):
+    side_lane.update(lanes([e for e in entries if e["_side"] == side]))
+one_lane = lanes(entries)                          # phone layout: every bar on one side
+
+entries.sort(key=lambda e: (-e["_end"], -e["_start"]))
+
+ticks = "".join(
+    f'<span class="tlx-year" style="--at: {top - y * 12}">{y}</span>'
+    for y in range((bottom + 11) // 12, (top - 1) // 12 + 1)
 )
 
-print(legend)
+parts = []
+for e in entries:
+    at = top - e["_end"]                           # months from the top of the scale
+    style = (f'--at: {at}; --len: {e["_months"]}; --lane: {side_lane[id(e)]}; '
+             f'--one-lane: {one_lane[id(e)]}; --mix: {round(100 * e["_months"] / longest)}%')
+    org = escape(e["org"])
+    if e.get("url"):
+        org = f'<a href="{escape(e["url"])}">{org}</a>'
+    place = f' · {escape(e["place"])}' if e.get("place") else ""
+    note = f'<p class="tl-note">{escape(e["note"])}</p>' if e.get("note") else ""
+    parts.append(
+        f'<span class="tlx-bar tlx-bar--{e["_side"]}" style="{style}" '
+        f'title="{escape(e["role"])}: {readable(e["start"])} – {readable(e["end"])}"></span>'
+        f'<div class="tl-card tlx-card tlx-card--{e["_side"]}" style="{style}">'
+        f'<p class="tl-when">{readable(e["start"])} – {readable(e["end"])}'
+        f'<span class="tl-length">{length(e["_months"])}</span></p>'
+        f'<p class="tl-role">{escape(e["role"])}</p>'
+        f'<p class="tl-org">{org}{place}</p>{note}</div>'
+    )
+
 print('<div class="tl-heads" aria-hidden="true"><span>Education</span><span></span><span>Employment</span></div>')
-print(f'<ol class="tl">{"".join(rows)}</ol>')
+print(f'<div class="tlx" style="--span: {top - bottom}">{ticks}{"".join(parts)}</div>')
+```
+
+```{=html}
+<script>
+/* Cards start at the top of their bar; one that would overlap the card above it in the same
+   column moves down just enough. The bars and years stay on the true time scale. */
+(function () {
+  var box = document.querySelector(".tlx");
+  if (!box) return;
+  function layout() {
+    var css = getComputedStyle(box);
+    var perMonth = parseFloat(css.getPropertyValue("--pm")) || 12;
+    var cards = Array.prototype.slice.call(box.querySelectorAll(".tlx-card"));
+    var columns = {};
+    cards.forEach(function (card) {
+      card.style.top = "";
+      var key = Math.round(card.offsetLeft);
+      (columns[key] = columns[key] || []).push(card);
+    });
+    var lowest = parseFloat(box.style.getPropertyValue("--span")) * perMonth;
+    Object.keys(columns).forEach(function (key) {
+      var next = 0;
+      columns[key]
+        .sort(function (a, b) { return a.offsetTop - b.offsetTop; })
+        .forEach(function (card) {
+          var y = Math.max(card.offsetTop, next);
+          card.style.top = y + "px";
+          next = y + card.offsetHeight + 12;
+          lowest = Math.max(lowest, next);
+        });
+    });
+    box.style.height = lowest + "px";
+  }
+  layout();
+  window.addEventListener("resize", layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+})();
+</script>
 ```

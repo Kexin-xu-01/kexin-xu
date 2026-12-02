@@ -1,5 +1,5 @@
 id: breast-cancer-staging
-title: Breast cancer staging
+title: Predicting breast cancer stage from histology
 short: Breast cancer staging
 org: Equitech Futures
 summary: Attention-based multiple-instance learning on histology slides; 4th place in the global Nightingale
