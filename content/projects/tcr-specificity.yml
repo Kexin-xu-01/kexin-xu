@@ -2,8 +2,8 @@ id: tcr-specificity
 title: Predicting disease specificities of T-cell receptors
 short: T-cell receptor specificity
 org: University of Oxford
-summary: A multi-modal pipeline combining protein language models and structure prediction to predict
-  which disease a T-cell receptor recognises.
+summary: Predicting which disease a T-cell receptor recognises by combining protein language models and
+  structure prediction.
 start: 2025-09
 end: 2025-09
 skills:

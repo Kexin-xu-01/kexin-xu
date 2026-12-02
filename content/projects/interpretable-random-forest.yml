@@ -2,7 +2,7 @@ id: interpretable-random-forest
 title: Interpretable random forests for correlated biomedical data
 short: Interpretable random forest
 org: Imperial College London
-summary: LAVASET, a tree ensemble that stays interpretable on correlated data such as NMR metabolomics
+summary: Developing LAVASET, a tree ensemble that stays interpretable on correlated data such as NMR metabolomics
   spectra.
 start: 2021-07
 end: 2021-10

@@ -2,8 +2,8 @@ id: multi-omics-biological-age
 title: Multi-omics predictors of biological age
 short: Multi-omics biological age
 org: Imperial College London
-summary: Statistical models on epigenomic and metabolomic data that predict biological age, with automatic
-  feature selection for interpretability and stability.
+summary: Predicting biological age from epigenomic and metabolomic data with statistical models, and selecting
+  features automatically for interpretability and stability.
 start: 2022-10
 end: 2024-12
 skills:

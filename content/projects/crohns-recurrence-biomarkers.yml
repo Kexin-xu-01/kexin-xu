@@ -2,7 +2,7 @@ id: crohns-recurrence-biomarkers
 title: Biomarkers for Crohn's disease recurrence from spatial transcriptomics
 short: Crohn's recurrence biomarkers
 org: University of Oxford
-summary: End-to-end Visium spatial transcriptomics analysis to find biomarkers of Crohn's disease recurrence.
+summary: Analysing Visium spatial transcriptomics end to end to find biomarkers of Crohn's disease recurrence.
 start: 2023-10
 end: null
 skills:

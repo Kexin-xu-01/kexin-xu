@@ -2,8 +2,8 @@ id: security-aware-agent
 title: Post-training a security-aware agent with synthetic data
 short: Security-aware agent
 org: nolabs.ai
-summary: Post-trained Qwen3-14B with SFT and RL on synthetic tool-calling data, reaching 5x accuracy and
-  surpassing Claude Sonnet 5 on an AI security benchmark.
+summary: Post-training Qwen3-14B with SFT and RL on synthetic tool-calling data, reaching 5x accuracy
+  and surpassing Claude Sonnet 5 on an AI security benchmark.
 start: 2026-02
 end: null
 featured: true
