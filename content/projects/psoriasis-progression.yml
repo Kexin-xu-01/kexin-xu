@@ -7,12 +7,10 @@ summary: Contrastive learning with Siamese networks to predict how psoriasis pro
 start: 2023-12
 end: 2024-07
 skills:
-- contrastive-learning
 - computer-vision
 - pytorch
 - tensorflow
 evidence:
-  contrastive-learning: Siamese networks compare photos of the same lesion over time.
   computer-vision: The model input is skin photos.
   pytorch: Used to build the models.
   tensorflow: Used to build the models.

@@ -10,7 +10,7 @@
   --accent: #2f6f6a;
 
   --category-language: #2f6f6a;
-  --category-method: #7a5ea8;
+  --category-technique: #7a5ea8;
   --category-tool: #b06a2c;
   --category-domain: #3a6ea5;
   --category-soft: #8a8a8a;
@@ -111,7 +111,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
   font-size: 0.75rem; background: var(--paper-alt); border: 1px solid var(--rule); color: var(--ink-soft);
 }
 .chip--language { border-color: var(--category-language); color: var(--category-language); }
-.chip--method { border-color: var(--category-method); color: var(--category-method); }
+.chip--technique { border-color: var(--category-technique); color: var(--category-technique); }
 .chip--tool { border-color: var(--category-tool); color: var(--category-tool); }
 .chip--domain { border-color: var(--category-domain); color: var(--category-domain); }
 .chip--soft { border-color: var(--category-soft); color: var(--category-soft); }
@@ -229,7 +229,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
   --rule: #2e3136;
   --accent: #6cc3b8;
   --category-language: #6cc3b8;
-  --category-method: #b39ddb;
+  --category-technique: #b39ddb;
   --category-tool: #e0a464;
   --category-domain: #7aa7d9;
   --category-soft: #9a9a9a;

@@ -108,8 +108,10 @@ for e in entries:
         f'<div class="tl-card tlx-card tlx-card--{e["_side"]}" style="{style}">'
         f'<p class="tl-when">{readable(e["start"])} – {readable(e["end"])}'
         f'<span class="tl-length">{length(e["_months"])}</span></p>'
-        f'<p class="tl-role">{escape(e["role"])}</p>'
-        f'<p class="tl-org">{org}{place}</p>{note}</div>'
+        f'<div class="tl-head">'
+        + (f'<img class="tl-logo" src="{escape(e["logo"])}" alt="{escape(e["org"])} logo">' if e.get("logo") else "")
+        + f'<div><p class="tl-role">{escape(e["role"])}</p>'
+        f'<p class="tl-org">{org}{place}</p></div></div>{note}</div>'
     )
 
 print('<div class="tl-heads" aria-hidden="true"><span>Education</span><span></span><span>Employment</span></div>')

@@ -91,3 +91,10 @@
 @media print {
   .tlx-bar, .tl-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.tl-head { display: flex; gap: 0.7rem; align-items: center; margin-top: 0.35rem; }
+.tl-logo {
+  flex: 0 0 2.6rem; width: 2.6rem; height: 2.6rem; object-fit: contain;
+  border-radius: 6px; border: 1px solid var(--rule); background: #fff;
+}
+.tl-head .tl-role { margin-top: 0; }

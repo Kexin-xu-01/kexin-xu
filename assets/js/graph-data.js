@@ -17,7 +17,7 @@
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var CATEGORY_ORDER = ["language", "method", "tool", "domain", "soft"];
+  var CATEGORY_ORDER = ["technique", "language", "tool"];
 
   function fmtDate(value) {
     if (value === null || value === undefined || value === "") return "";
@@ -250,7 +250,7 @@
             id: edge.id,
             source: edge.source,
             target: edge.target,
-            category: (skill(edge.source) || {}).category || "soft",
+            category: (skill(edge.source) || {}).category || "technique",
             hasEvidence: Boolean(edge.evidence)
           }
         };

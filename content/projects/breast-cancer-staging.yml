@@ -7,12 +7,10 @@ summary: Attention-based multiple-instance learning on histology slides; 4th pla
 start: 2022-10
 end: 2023-06
 skills:
-- multiple-instance-learning
 - digital-pathology
 - pytorch
 - tensorflow
 evidence:
-  multiple-instance-learning: Applied attention-based multiple-instance learning to whole-slide images.
   digital-pathology: Breast cancer histology slides were the input.
   pytorch: Used to build the models.
   tensorflow: Used to build the models.

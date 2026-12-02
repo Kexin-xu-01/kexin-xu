@@ -230,7 +230,7 @@
 }
 
 .chip--language { background: var(--category-language); }
-.chip--method { background: var(--category-method); }
+.chip--technique { background: var(--category-technique); }
 .chip--tool { background: var(--category-tool); }
 .chip--domain { background: var(--category-domain); }
 .chip--soft { background: var(--category-soft); }

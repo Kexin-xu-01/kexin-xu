@@ -7,6 +7,7 @@
   url: null
   note: Post-training a security-aware agent with SFT and RL on synthetic data, and contributing to the
     open-source projects nono and deepfabric.
+  logo: assets/img/logos/nolabs.png
 - kind: employment
   role: AI Scientist
   org: AstraZeneca
@@ -16,6 +17,7 @@
   url: null
   note: Developed a self-improving biomedical AI co-scientist and an interpretable multi-modal pipeline
     for IBD diagnosis.
+  logo: assets/img/logos/astrazeneca.png
 - kind: employment
   role: AI Researcher
   org: INIA Biosciences
@@ -25,6 +27,7 @@
   url: null
   note: Predicted psoriasis progression from skin photos with contrastive learning, and delivered an end-to-end
     pipeline with a graphical interface for an investor demo.
+  logo: assets/img/logos/inia.png
 - kind: education
   role: DPhil in Medical Sciences - Computational Biology
   org: University of Oxford
@@ -33,6 +36,7 @@
   place: Oxford
   url: null
   note: Using deep learning to predict spatial transcriptomics from gut histology.
+  logo: assets/img/logos/oxford.png
 - kind: employment
   role: AI Research Associate
   org: Equitech Futures
@@ -42,6 +46,7 @@
   url: null
   note: Led an international team of four to predict breast cancer stage from histology, placing 4th in
     the global Nightingale Breast Cancer Data Challenge.
+  logo: assets/img/logos/equitech.png
 - kind: education
   role: BSc in Medical Biosciences
   org: Imperial College London
@@ -51,3 +56,4 @@
   url: null
   note: Graduated with First Class Honours (76.4%), two Academic Excellence Prizes and three Best Module
     Prizes.
+  logo: assets/img/logos/imperial.png
