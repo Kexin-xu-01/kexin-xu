@@ -1,4 +1,4 @@
-# Predicting breast cancer stage from histology
+# Breast cancer staging
 
 As an AI Research Associate at Equitech Futures I led an international team of four to predict breast cancer stage from histology, applying attention-based multiple-instance learning, a weakly supervised method.
 

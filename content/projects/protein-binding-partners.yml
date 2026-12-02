@@ -1,6 +1,6 @@
 id: protein-binding-partners
-title: A pipeline to change the binding partners of proteins
-short: Protein binding design
+title: Protein binding redesign
+short: Protein binding
 org: Imperial College London
 summary: Finding ligand-binding residues, mutating them and predicting the mutant structures to change
   what a protein binds.

@@ -31,45 +31,7 @@ format:
 ```
 
 ```{=html}
-<details>
-  <summary>The same data as a table</summary>
-  <div id="graph-table"></div>
-</details>
-```
-
-```{=html}
 <script src="assets/js/vendor/cytoscape.min.js"></script>
 <script src="assets/js/graph-data.js"></script>
 <script src="assets/js/graph.js"></script>
 ```
-
-## By area
-
-::: {.panel-tabset}
-
-## Methods
-
-{{< include _generated/skills-method.qmd >}}
-
-## Fields
-
-{{< include _generated/skills-domain.qmd >}}
-
-## Languages
-
-{{< include _generated/skills-language.qmd >}}
-
-## Tools
-
-{{< include _generated/skills-tool.qmd >}}
-
-## Working with people
-
-{{< include _generated/skills-soft.qmd >}}
-
-:::
-
-::: {.callout-note appearance="simple"}
-A skill with no project behind it is not listed: every line in these tables is a claim the site
-can point at a project for.
-:::

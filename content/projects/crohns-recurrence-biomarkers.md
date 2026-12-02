@@ -1,4 +1,4 @@
-# Biomarkers for Crohn's disease recurrence from spatial transcriptomics
+# Crohn's recurrence biomarkers
 
 The secondary project of my DPhil looks for biomarkers of Crohn's disease recurrence in spatial transcriptomics data.
 

@@ -1,5 +1,5 @@
 id: spatial-transcriptomics-from-histology
-title: Predicting spatial transcriptomics from gut histology
+title: Spatial transcriptomics from histology
 short: ST from histology
 org: University of Oxford
 summary: Deep learning that predicts spatial gene expression from routine H&E images of gut tissue, benchmarked

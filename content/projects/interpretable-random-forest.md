@@ -1,4 +1,4 @@
-# Interpretable random forests for correlated biomedical data
+# LAVASET: interpretable forests
 
 Random forests lose interpretability when features are strongly correlated, as in NMR metabolomics spectra. This project improved the interpretability of classification models on that kind of data.
 

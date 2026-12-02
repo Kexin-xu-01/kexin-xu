@@ -1,5 +1,5 @@
 id: psoriasis-progression
-title: Predicting psoriasis progression from skin photos
+title: Psoriasis progression
 short: Psoriasis progression
 org: INIA Biosciences
 summary: Contrastive learning with Siamese networks to predict how psoriasis progresses from photos of

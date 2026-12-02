@@ -1,4 +1,4 @@
-# Post-training a security-aware agent with synthetic data
+# Security-aware agent
 
 As Founding AI Researcher at nolabs.ai I work on agents that know when not to act.
 

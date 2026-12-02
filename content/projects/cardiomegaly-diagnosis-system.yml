@@ -1,6 +1,6 @@
 id: cardiomegaly-diagnosis-system
-title: AI diagnosis of cardiomegaly with report generation
-short: Cardiomegaly AI
+title: Cardiomegaly diagnosis
+short: Cardiomegaly diagnosis
 org: Imperial College London
 summary: Detecting cardiomegaly on chest X-rays and generating radiology reports, with image labels mined
   from reports by named entity recognition.
