@@ -23,3 +23,8 @@ artifacts:
   url: https://drive.google.com/file/d/1IT-g2xMN_yKBtuvZigco_liF7Ya_mwLN/view?usp=sharing
   thumb: null
 page: null
+figures:
+- src: assets/img/figures/breast-cancer-poster.jpg
+  caption: 'Poster: predicting breast cancer stages from whole-slide images using attention-based learning.'
+  credit: Poster by Gorana Y., Herasimov Y., Xu K., Mishra A., Equitech Futures (2023)
+  url: https://drive.google.com/file/d/1IT-g2xMN_yKBtuvZigco_liF7Ya_mwLN/view?usp=sharing

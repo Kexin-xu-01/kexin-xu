@@ -23,3 +23,10 @@ artifacts:
   url: https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000835
   thumb: null
 page: null
+figures:
+- src: assets/img/figures/cardiomegaly-pipeline.jpg
+  caption: 'Flow chart of the computer-assisted diagnosis pipeline: (A) image quality control, (B) cardiomegaly
+    detection and report sentence generation.'
+  credit: Figure 2 from Zhu T., Xu K. et al., PLOS Digital Health (2025)
+  url: https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000835
+  license: CC BY 4.0

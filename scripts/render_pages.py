@@ -178,6 +178,33 @@ def awards_list(awards: list[dict]) -> str:
     return f'<ul class="awards">{rows}</ul>'
 
 
+LICENCES = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"}
+
+
+def figures_block(figures: list[dict]) -> str:
+    """Figures from the project's papers, posters and blog posts, each with its source credited."""
+    if not figures:
+        return ""
+    out = []
+    for f in figures:
+        src = "../" + f["src"]
+        credit = esc(f["credit"])
+        if f.get("url"):
+            credit = f'<a href="{esc(f["url"])}">{credit}</a>'
+        if f.get("license"):
+            lic = f["license"]
+            link = LICENCES.get(lic)
+            lic_html = f'<a href="{link}">{esc(lic)}</a>' if link else esc(lic)
+            credit += f", licensed under {lic_html}; resized"
+        out.append(
+            f'<figure class="project-figure"><a href="{esc(src)}"><img src="{esc(src)}" '
+            f'alt="{esc(f["caption"])}" loading="lazy"></a>'
+            f'<figcaption>{esc(f["caption"])}<span class="figure-credit">{credit}.</span>'
+            f"</figcaption></figure>"
+        )
+    return "".join(out)
+
+
 PERIOD_FILE = ROOT / "content" / "periods.yml"
 
 
@@ -349,6 +376,10 @@ sidebar: profile
 {chip_row(project['skills'], labels, cats)}
 
 {project_body(pid) or project['summary']}
+
+{"## Figures" if project.get("figures") else ""}
+
+{figures_block(project.get("figures") or [])}
 
 {"## Outputs" if outputs else ""}
 

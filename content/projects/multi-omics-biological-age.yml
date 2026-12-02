@@ -34,3 +34,15 @@ artifacts:
   url: https://drive.google.com/file/d/1i4VQM7Qtp7CdjH7LPDlekgMKaS_W5Pmp/view?usp=sharing
   thumb: null
 page: null
+figures:
+- src: assets/img/figures/biological-age-workflow.jpg
+  caption: Workflow for developing and evaluating the DNAm-metabolic and metabolic clocks, from the Airwave
+    cohort to validation in TILDA and HRS.
+  credit: Figure 1 from Xu K., Hernández B. et al., Aging Cell (2025)
+  url: https://onlinelibrary.wiley.com/doi/10.1111/acel.14484
+  license: CC BY 4.0
+- src: assets/img/figures/biological-age-poster.jpg
+  caption: 'Poster: DNA methylation surrogates of metabolites as ageing predictors.'
+  credit: Poster by Xu K., Lau C., Robinson O., Wellcome Connecting Science Multi-omics in Metabolic Disease
+    (2023)
+  url: https://drive.google.com/file/d/1i4VQM7Qtp7CdjH7LPDlekgMKaS_W5Pmp/view?usp=sharing

@@ -39,3 +39,12 @@ artifacts:
   url: https://github.com/Kexin-xu-01/autoresearch-nono
   thumb: null
 page: null
+figures:
+- src: assets/img/figures/security-topic-graph.jpg
+  caption: A fraud topic graph used to generate synthetic training data.
+  credit: Figure 2 from “Training an Agent to Say No”, nolabs.ai blog (2026)
+  url: https://nolabs.ai/blog/training-an-agent-to-say-no
+- src: assets/img/figures/security-harm-categories.jpg
+  caption: Performance of the baseline and post-trained Qwen3-14B across all harm categories in AgentHarm.
+  credit: Figure 16 from “Training an Agent to Say No”, nolabs.ai blog (2026)
+  url: https://nolabs.ai/blog/training-an-agent-to-say-no
