@@ -126,11 +126,3 @@
   label: Epidemiology
   what: The study of how health and disease are distributed across populations.
   category: domain
-- id: presenting
-  label: Presenting
-  what: Explaining technical work to an audience in talks and posters.
-  category: soft
-- id: team-leadership
-  label: Team leadership
-  what: Organising a team's work and responsibilities towards a shared goal.
-  category: soft

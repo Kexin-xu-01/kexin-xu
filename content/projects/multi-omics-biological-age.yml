@@ -14,7 +14,6 @@ skills:
 - r
 - hpc
 - git
-- presenting
 evidence:
   multi-omics: Combined epigenomics and metabolomics into one age predictor.
   statistical-modelling: Compared several statistical models to build a multivariate age predictor.
@@ -23,7 +22,6 @@ evidence:
   r: Used to build the models and the feature selection tool.
   hpc: Used to run the models.
   git: Used for version control.
-  presenting: Five oral presentations to technical and general audiences of up to 300.
 artifacts:
 - type: doi
   value: 10.1111/acel.14484

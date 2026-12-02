@@ -13,14 +13,12 @@ skills:
 - prompt-engineering
 - kubernetes
 - multi-omics
-- presenting
 evidence:
   agentic-ai: Developed a self-improving biomedical co-scientist agent.
   agent-evaluation: Designed tiered bioinformatics tasks and rubrics, and found agent failure modes.
   prompt-engineering: Designed tasks and prompts for the agent's skill discovery.
   kubernetes: Part of the infrastructure for running the agent.
   multi-omics: Applied the agent in a multi-omics drug target discovery pipeline across study cohorts.
-  presenting: Invited 30-minute talk and panel at the SMARTbiomed Agentic AI Symposium, Denmark.
 artifacts:
 - type: other
   value: openreview 26zpjxoS3R

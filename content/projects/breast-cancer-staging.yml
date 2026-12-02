@@ -11,13 +11,11 @@ skills:
 - digital-pathology
 - pytorch
 - tensorflow
-- team-leadership
 evidence:
   multiple-instance-learning: Applied attention-based multiple-instance learning to whole-slide images.
   digital-pathology: Breast cancer histology slides were the input.
   pytorch: Used to build the models.
   tensorflow: Used to build the models.
-  team-leadership: Led an international team of four.
 artifacts:
 - type: poster
   value: poster

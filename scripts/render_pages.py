@@ -56,7 +56,7 @@ def esc(value: object) -> str:
 
 def sort_key(entry: dict) -> tuple[str, str]:
     """Newest first: ongoing entries on top, then by end date, then by start date."""
-    return (entry.get("end") or "9999", entry.get("start") or "0000")
+    return (entry.get("end") or "9999", entry.get("start") or "0000", bool(entry.get("featured")))
 
 
 def yq(value: object) -> str:
@@ -206,6 +206,8 @@ def periods(projects: list[dict]) -> list[tuple[str, str, str]]:
 
 def period_of(project: dict, periods_: list[tuple[str, str, str]]) -> str:
     """Which tab of the projects page the project belongs to, judged by when it started."""
+    if not project.get("end"):
+        return periods_[0][0]  # ongoing work belongs with the most recent projects
     start = project.get("start") or ""
     for key, _, since in periods_[:-1]:
         if start >= since:

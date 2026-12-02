@@ -4,6 +4,9 @@ subtitle: "Education and employment, newest first"
 format:
   html:
     page-layout: full
+    css:
+      - assets/css/theme.css
+      - assets/css/timeline.css
 ---
 
 <!-- Reads build/site-data.json (or examples/sample-data.json until it exists) and writes

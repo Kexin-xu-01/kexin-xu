@@ -8,11 +8,9 @@ start: 2021-03
 end: 2021-10
 skills:
 - protein-structure-prediction
-- team-leadership
 evidence:
   protein-structure-prediction: Predicted mutant structures with AlphaFold2 and analysed ligand binding
     and docking.
-  team-leadership: Led the computational section of a multidisciplinary team.
 artifacts:
 - type: pdf
   value: preprint
