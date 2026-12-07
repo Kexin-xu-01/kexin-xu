@@ -42,10 +42,9 @@ artifacts:
   thumb: null
 page: null
 figures:
-- src: assets/img/figures/st-prediction-landscape.jpg
-  caption: 'The landscape of spatial transcriptomics prediction: (A) ST data on GEO over time; (B) single-patch
-    and contextual models released each year; (C–F) the training data of 43 existing models by technology,
-    tissue and condition.'
-  credit: Figure 3 from Xu K., Koohy H. et al., EXO – Beyond the Cell (2026)
+- src: assets/img/figures/st-models-by-organ.jpg
+  caption: 'Spatial transcriptomics prediction models by organ: each dot is a model (single-patch or contextual),
+    with the number of training sections from each technology.'
+  credit: Figure 4 from Xu K., Koohy H. et al., EXO – Beyond the Cell (2026), created in BioRender
   url: https://www.sciexplor.com/exo/articles/EXO.2026.0020
   license: CC BY 4.0

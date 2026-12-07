@@ -195,10 +195,11 @@ def figures_block(figures: list[dict]) -> str:
             lic = f["license"]
             link = LICENCES.get(lic)
             lic_html = f'<a href="{link}">{esc(lic)}</a>' if link else esc(lic)
-            credit += f", licensed under {lic_html}; resized"
+            credit += f", licensed under {lic_html}" + (f"; {esc(f.get('changes', 'resized'))}" if f.get("changes", "resized") else "")
         out.append(
             f'<figure class="project-figure"><a href="{esc(src)}"><img src="{esc(src)}" '
-            f'alt="{esc(f["caption"])}" loading="lazy"></a>'
+            + (f'style="max-width: {esc(f["width"])}" ' if f.get("width") else "")
+            + f'alt="{esc(f["caption"])}" loading="lazy"></a>'
             f'<figcaption>{esc(f["caption"])}<span class="figure-credit">{credit}.</span>'
             f"</figcaption></figure>"
         )
