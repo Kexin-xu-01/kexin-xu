@@ -28,15 +28,15 @@
   venue: ICLR 2027
   status: under revision
   url: https://openreview.net/forum?id=26zpjxoS3R
-- authors: Lee C., Rahmani H., Gema A., Xu K. et al.
-  title: "Learning what vs. learning how: disentangling task and interface competence in agentic training"
+- authors: Lee C., Rahmani H. A., Gema A. P., Xu K. et al.
+  title: "Learning what vs. learning how: decomposing task and interface competence in agentic training"
   venue: ICLR 2027
-  status: under revision
-  url: https://openreview.net/forum?id=CGTftOZFpV
+  url: https://arxiv.org/abs/2611.31427
 - authors: Jin C., Xu K. et al. (equal contribution)
-  title: Memory enables continual self-improvement in biomedical agents
-  venue: manuscript
-  status: in preparation
+  title: Memory enables continual improvement of biomedical AI agents
+  venue: arXiv preprint
+  year: 2026
+  url: https://arxiv.org/abs/2612.24873
 - authors: Meseure D., Adenis A., Xu K. et al.
   title: "Toward integrated spatial biopathology: tissue-anchored interpretation in spatial multi-omics"
   venue: Cancers

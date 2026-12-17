@@ -334,3 +334,4 @@ main h3, main .h3 { font-size: 1.2rem; }
 }
 .project-figure figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: var(--ink); }
 .figure-credit { display: block; margin-top: 0.2rem; font-size: 0.78rem; color: var(--ink-soft); }
+.project-figure img[src$=".svg"] { width: 100%; }

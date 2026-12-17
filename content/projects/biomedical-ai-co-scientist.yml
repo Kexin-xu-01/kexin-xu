@@ -24,8 +24,14 @@ artifacts:
   url: https://openreview.net/forum?id=26zpjxoS3R
   thumb: null
 - type: other
-  value: openreview CGTftOZFpV
-  title: Learning what vs. learning how (ICLR 2027, under revision)
-  url: https://openreview.net/forum?id=CGTftOZFpV
+  value: arXiv 2612.24873
+  title: Memory enables continual improvement of biomedical AI agents (preprint)
+  url: https://arxiv.org/abs/2612.24873
   thumb: null
 page: null
+figures:
+- src: assets/img/figures/dime-overview.jpg
+  caption: Overview of DiME, which turns an agent's research experience into reusable methodological principles.
+  credit: Figure 1 from Jin, Xu et al., “Memory Enables Continual Improvement of Biomedical AI Agents”, arXiv (2026)
+  url: https://arxiv.org/abs/2612.24873
+  license: CC BY 4.0

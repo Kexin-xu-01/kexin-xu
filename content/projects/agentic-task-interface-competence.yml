@@ -1,0 +1,41 @@
+id: agentic-task-interface-competence
+title: Decomposing task and interface competence in agentic training
+short: Agentic training
+org: AstraZeneca
+summary: Separating what an agent knows about a task from how well it acts through a given harness,
+  and training both so that agents keep working on harnesses they were not trained on.
+start: 2026-07
+end: 2026-11
+featured: true
+skills:
+- agentic-ai
+- llm-post-training
+evidence:
+  agentic-ai: Studied how agents transfer across harnesses on four agentic benchmarks.
+  llm-post-training: Compared multi-harness distillation, harness rehearsal and on-policy RL on Qwen3 models.
+artifacts:
+- type: other
+  value: arXiv 2611.31427
+  title: Learning what vs. learning how (ICLR 2027)
+  url: https://arxiv.org/abs/2611.31427
+  thumb: null
+- type: code
+  value: chaeeunlee-io/harness-competence
+  title: Code
+  url: https://github.com/chaeeunlee-io/harness-competence
+  thumb: null
+page: null
+figures:
+- src: assets/img/figures/agentic-competence-overview.svg
+  caption: Decomposing task and interface competence, from single-harness distillation to harness rehearsal.
+  credit: Figure 1 from Lee, Rahmani, Gema, Xu et al., “Learning What vs. Learning How”, ICLR 2027
+  url: https://arxiv.org/abs/2611.31427
+  license: CC BY 4.0
+  changes: ""
+- src: assets/img/figures/agentic-competence-heldout.svg
+  caption: Transfer to the held-out harness for each training setting.
+  width: 36rem
+  credit: Figure 5 from Lee, Rahmani, Gema, Xu et al., “Learning What vs. Learning How”, ICLR 2027
+  url: https://arxiv.org/abs/2611.31427
+  license: CC BY 4.0
+  changes: ""
