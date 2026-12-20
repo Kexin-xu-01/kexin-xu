@@ -10,4 +10,4 @@ At AstraZeneca I worked on an AI co-scientist that carries out bioinformatics an
 
 ## Outcome
 
-Co-first author of a manuscript on memory and continual self-improvement in biomedical agents, and co-author of two ICLR 2027 submissions. I presented the work to the VP of AI Research and an Executive Group Medical Director, gave an invited talk to the AstraZeneca Digital Pathology team, and gave an invited 30-minute talk and joined a panel at the SMARTbiomed Agentic AI Symposium in Denmark.
+Co-first author of a preprint on memory for continual improvement of biomedical AI agents, and co-author of an ICLR 2027 paper and a preprint. I presented the work to the VP of AI Research and an Executive Group Medical Director, gave invited talks to three AstraZeneca teams, and gave an invited 30-minute talk and joined a panel at the SMARTbiomed Agentic AI Symposium in Denmark.
